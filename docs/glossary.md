@@ -15,6 +15,15 @@ Entspricht fachlich dem [Netzwerkberater](#netzwerkberater), welcher entweder [E
 
 ---
 
+### Aktive Pilotteilnehmer
+
+[Netzwerkteilnehmer](#netzwerkteilnehmer), die während einer [Pilotphase](#pilotphase) gezielt angesprochen werden und sich bereit erklärt haben, die Pilotphase aktiv mitzugestalten (z. B. durch Interviews, Usability-Tests oder Feedback-Termine).
+
+- Jeder aktive Pilotteilnehmer ist ein [Netzwerkteilnehmer](#netzwerkteilnehmer), aber nicht jeder Netzwerkteilnehmer ist aktiver Pilotteilnehmer.
+- Gegenstück: [Passive Pilotteilnehmer](#passive-pilotteilnehmer)
+
+---
+
 ## B
 
 ### Bedarf
@@ -163,6 +172,30 @@ Strukturiert erhobene Merkmale der Arbeits- und Entscheidungslogik
 einer [Netzwerkteilnehmer](#netzwerkteilnehmer)-Organisation.
 
 Fließt als weicher Faktor in den [Matching-Score](#matching-score) ein.
+
+---
+
+## P
+
+### Passive Pilotteilnehmer
+
+[Netzwerkteilnehmer](#netzwerkteilnehmer), die während einer [Pilotphase](#pilotphase) das [Netweave-System](#netweave) nutzen (z. B. den [Fragebogen](#fragebogen) ausfüllen), aber nicht direkt vom Netweave-Projekt befragt werden.
+
+- Erkenntnisse über sie entstehen nur indirekt, z. B. aus ihren Antworten, Abschluss- und Abbruchquoten oder freiwilligem Feedback.
+- Gegenstück: [Aktive Pilotteilnehmer](#aktive-pilotteilnehmer)
+
+---
+
+### Pilotphase
+
+_Synonyme:_ **Testphase** (nicht im Sinne von Softwaretests/QA)
+
+Zeitlich begrenzter Einsatz des [Netweave-Systems](#netweave) mit einem realen Netzwerk.\
+Ein realer [Netzwerkberater](#netzwerkberater) betreibt das Netzwerk, reale [Netzwerkteilnehmer](#netzwerkteilnehmer) füllen den [Fragebogen](#fragebogen) aus und erhalten [Empfehlungen](#empfehlung).
+
+Ziel: Erkenntnisse über Nutzen, Bedienbarkeit und Qualität des [Matchings](#matching) unter realen Bedingungen gewinnen.
+
+Erste Pilotphase: Stadt Langenhagen als [Netzwerkberater](#netzwerkberater).
 
 ---
 
