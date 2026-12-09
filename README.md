@@ -2,7 +2,7 @@
 
 ## About
 
-See our [Glossary](./docs/glossary.md) or [Use Case Diagram](./docs/use-case-diagram.puml)
+See our [Glossary](./GLOSSARY.md) or [Use Case Diagram](./docs/use-case-diagram.puml)
 
 ## How to get started
 
