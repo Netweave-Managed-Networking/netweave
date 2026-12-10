@@ -27,6 +27,16 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint"
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "ngc -p libs/data-access/api-types/tsconfig.lib.json --noEmit",
+          "tsc -p libs/data-access/api-types/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
     }
   }
 }

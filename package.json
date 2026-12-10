@@ -4,6 +4,7 @@
   "license": "EUPL-1.2",
   "scripts": {
     "nx": "nx",
+    "check": "nx run-many -t lint typecheck test --outputStyle=static",
     "serve": "nx serve netweave-web",
     "serve:api": "nx serve netweave-api",
     "build": "nx build netweave-web",
