@@ -24,7 +24,8 @@
     "mig:revert": "./scripts/typeorm-migration-revert.sh",
     "mig:create": "./scripts/typeorm-migration-create.sh",
     "mig:show": "./scripts/typeorm-migration-show.sh",
-    "schema:drop": "./scripts/typeorm-schema-drop.sh"
+    "schema:drop": "./scripts/typeorm-schema-drop.sh",
+    "prepare": "husky || true"
   },
   "private": true,
   "dependencies": {
@@ -104,11 +105,13 @@
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
+    "husky": "^9.1.7",
     "jest": "^30.0.2",
     "jest-environment-node": "^30.0.2",
     "jest-util": "^30.0.2",
     "jsdom": "^27.1.0",
     "jsonc-eslint-parser": "^2.1.0",
+    "lint-staged": "^17.7.0",
     "ng-packagr": "~21.0.0",
     "nx": "22.3.3",
     "postcss": "^8.5.15",
