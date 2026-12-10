@@ -11,8 +11,9 @@ Run Netweave locally from source ([2A.](#2a-recommended-run-from-source)). It us
 
 ### 1. Shared setup
 
-1. Install Node.js and npm, then install the project dependencies from the
-   repository root:
+1. Install Node.js (22.22.1 or newer) and npm, then install the project
+   dependencies from the repository root (this also installs the pre-commit
+   hook, see [Check the repo](#check-the-repo)):
 
    ```sh
    npm ci
@@ -106,6 +107,21 @@ To inspect the available targets for either application, run:
   npm run nx show project netweave-web
   npm run nx show project netweave-api
 ```
+
+<br />
+
+### Check the repo
+
+To run lint, typecheck and unit tests for all projects (e2e tests are not
+included), run:
+
+```sh
+  npm run check
+```
+
+CI runs the same command on every pull request. A pre-commit hook formats
+staged files with Prettier and runs the same checks for the projects your
+change affects.
 
 <br />
 

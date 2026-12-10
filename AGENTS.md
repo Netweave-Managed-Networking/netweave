@@ -22,6 +22,12 @@
 
 <!-- nx configuration end-->
 
+## Repo health
+
+`npm run check` is the health gate (lint, typecheck, unit tests, all projects). Get it green before calling a change done; CI runs the same command.
+
+Web tests: treat a run that logs `Uncaught Exception` or `Unhandled Errors` as red even when it exits 0. The Angular unit-test builder ignores errors thrown inside `subscribe`, so capture emitted values and assert after `req.flush(...)`.
+
 ## Agent skills
 
 ### Issue tracker
