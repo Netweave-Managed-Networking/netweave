@@ -57,9 +57,7 @@ export const ecologicalWorldViewDifference = (
   const environment =
     match.viewOfEnvironmentScore - seeker.viewOfEnvironmentScore;
   const nature =
-    seeker.viewOfNature === match.viewOfNature
-      ? 0
-      : VIEW_OF_NATURE_DIFFERENCE;
+    seeker.viewOfNature === match.viewOfNature ? 0 : VIEW_OF_NATURE_DIFFERENCE;
 
   return Math.sign(environment) * (Math.abs(environment) + nature);
 };

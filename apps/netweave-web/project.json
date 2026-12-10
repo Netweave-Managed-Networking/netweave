@@ -78,6 +78,16 @@
         "staticFilePath": "dist/apps/netweave-web/browser",
         "spa": true
       }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "ngc -p apps/netweave-web/tsconfig.app.json --noEmit",
+          "tsc -p apps/netweave-web/tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
     }
   }
 }
