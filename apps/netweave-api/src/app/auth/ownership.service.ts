@@ -1,22 +1,8 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { isEmail } from 'class-validator';
+import { GetOwnerEmail } from '@netweave/env-access';
 import { Not, QueryFailedError, Raw, Repository } from 'typeorm';
 import { User } from '../users/user.entity';
-
-/**
- * parses the `OWNER_EMAIL` env variable
- *
- * @returns the lowercased email or `null` if unset
- * @throws Error on an invalid email so a misconfigured instance fails on startup
- */
-export function parseOwnerEmail(raw: string | undefined): string | null {
-  const email = raw?.trim().toLowerCase();
-  if (!email) return null;
-  if (!isEmail(email))
-    throw new Error(`OWNER_EMAIL: invalid email "${raw?.trim()}"`);
-  return email;
-}
 
 /**
  * decides who owns the instance. With `OWNER_EMAIL` set, that account becomes the owner
@@ -27,7 +13,7 @@ export function parseOwnerEmail(raw: string | undefined): string | null {
 export class OwnershipService implements OnApplicationBootstrap {
   private readonly logger = new Logger(OwnershipService.name);
 
-  private readonly ownerEmail = parseOwnerEmail(process.env.OWNER_EMAIL);
+  private readonly ownerEmail = GetOwnerEmail.parsed();
 
   public constructor(
     @InjectRepository(User) private readonly repository: Repository<User>,

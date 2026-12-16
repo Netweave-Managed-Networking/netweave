@@ -1,23 +1,6 @@
 import { QueryFailedError, Repository } from 'typeorm';
 import { User } from '../users/user.entity';
-import { OwnershipService, parseOwnerEmail } from './ownership.service';
-
-describe('parseOwnerEmail', () => {
-  it('returns null when unset or blank', () => {
-    expect(parseOwnerEmail(undefined)).toBeNull();
-    expect(parseOwnerEmail('  ')).toBeNull();
-  });
-
-  it('returns the trimmed, lowercased email', () => {
-    expect(parseOwnerEmail(' Boss@Example.com ')).toBe('boss@example.com');
-  });
-
-  it('throws on an invalid email', () => {
-    expect(() => parseOwnerEmail('@example.com')).toThrow(
-      'OWNER_EMAIL: invalid email "@example.com"',
-    );
-  });
-});
+import { OwnershipService } from './ownership.service';
 
 describe('OwnershipService', () => {
   const originalEnv = process.env.OWNER_EMAIL;
