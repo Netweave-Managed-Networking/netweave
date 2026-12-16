@@ -1,18 +1,12 @@
 <div class="manager-invitation-create">
   <div class="tooltip tooltip-left tooltip-accent">
     <div class="tooltip-content font-bold">Dialog öffnen</div>
-    <button
-      class="manager-invitation-create__open btn btn-square"
-      (click)="managerInvitationModalCreate.showModal()"
-    >
+    <button class="manager-invitation-create__open btn btn-square" (click)="managerInvitationModalCreate.showModal()">
       <icon-plus />
     </button>
   </div>
 
-  <dialog
-    #managerInvitationModalCreate
-    class="manager-invitation-create__modal modal whitespace-normal"
-  >
+  <dialog #managerInvitationModalCreate class="manager-invitation-create__modal modal whitespace-normal">
     <div class="manager-invitation-create__modal-box modal-box">
       <h3 class="text-lg font-bold">Zugelassene Email / Domäne hinzufügen</h3>
 
@@ -22,27 +16,14 @@
         <div class="w-full pt-4 pb-4 flex justify-between gap-2">
           <label class="label" for="toggle">Typ</label>
           <div class="join">
-            <button
-              class="join-item btn"
-              [class.btn-secondary]="isMail"
-              (click)="toggleType('email')"
-            >
-              Email
-            </button>
-            <button
-              class="join-item btn"
-              [class.btn-secondary]="!isMail"
-              (click)="toggleType('domain')"
-            >
-              Domäne
-            </button>
+            <button class="join-item btn" [class.btn-secondary]="isMail" (click)="toggleType('email')">Email</button>
+            <button class="join-item btn" [class.btn-secondary]="!isMail" (click)="toggleType('domain')">Domäne</button>
           </div>
         </div>
 
         <div class="w-full pt-4 pb-4 flex flex-col relative">
           @let errors = emailToAddForm.emailOrDomain().errors();
-          @let hasError =
-            emailToAddForm.emailOrDomain().touched() && errors.length > 0;
+          @let hasError = emailToAddForm.emailOrDomain().touched() && errors.length > 0;
 
           <div class="flex justify-between gap-2">
             <label class="label" for="toggle">
@@ -71,9 +52,7 @@
         </div>
 
         <div class="w-full pt-4 pb-4 flex justify-between gap-2">
-          <label class="label" for="manager-invitation-create-role"
-            >Rolle</label
-          >
+          <label class="label" for="manager-invitation-create-role">Rolle</label>
           <select
             id="manager-invitation-create-role"
             class="manager-invitation-create__role select"
@@ -81,10 +60,7 @@
           >
             @for (role of roles; track role) {
               <!-- [selected] needed: options render after the select's value is set -->
-              <option
-                [value]="role"
-                [selected]="role === emailToAddForm.role().value()"
-              >
+              <option [value]="role" [selected]="role === emailToAddForm.role().value()">
                 {{ roleLabels[role] }}
               </option>
             }
@@ -97,27 +73,17 @@
         @let highlight = 'mark bg-secondary text-white px-1 rounded';
         <p class="text-justify">
           Es können
-          <span [class]="isMail ? highlight : 'px-1'"
-            >einzelne Emails (<code>example&#64;domain.com</code>)</span
-          >
+          <span [class]="isMail ? highlight : 'px-1'">einzelne Emails (<code>example&#64;domain.com</code>)</span>
           oder
-          <span [class]="!isMail ? highlight : 'px-1'"
-            >alle Emails einer Domäne (<code>&#64;domain.com</code>)</span
-          >
-          zugelassen werden. Neu registrierte Netzwerkberater erhalten die
-          gewählte Rolle.
+          <span [class]="!isMail ? highlight : 'px-1'">alle Emails einer Domäne (<code>&#64;domain.com</code>)</span>
+          zugelassen werden. Neu registrierte Netzwerkberater erhalten die gewählte Rolle.
         </p>
       </div>
 
       <div class="modal-action">
         <form method="dialog">
           <!-- if there is a button in form, it will close the modal -->
-          <button
-            class="manager-invitation-create__cancel btn"
-            (click)="cancel()"
-          >
-            Abbrechen
-          </button>
+          <button class="manager-invitation-create__cancel btn" (click)="cancel()">Abbrechen</button>
         </form>
         <button
           class="manager-invitation-create__confirm btn btn-accent"
