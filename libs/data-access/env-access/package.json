@@ -1,0 +1,8 @@
+{
+  "name": "@netweave/env-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "class-validator": "^0.15.1"
+  },
+  "sideEffects": false
+}
