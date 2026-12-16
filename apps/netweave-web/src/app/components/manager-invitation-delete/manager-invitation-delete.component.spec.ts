@@ -25,10 +25,10 @@ describe('ManagerInvitationDeleteComponent', () => {
     http = TestBed.inject(HttpClient);
   });
 
-  function create() {
+  function create(toDelete: UserEmailWhitelistDTO = mockToDelete) {
     const fixture = TestBed.createComponent(ManagerInvitationDeleteComponent);
 
-    fixture.componentRef.setInput('toDelete', mockToDelete);
+    fixture.componentRef.setInput('toDelete', toDelete);
     fixture.detectChanges();
     return fixture;
   }
@@ -67,6 +67,26 @@ describe('ManagerInvitationDeleteComponent', () => {
 
     expect(modalWarnText.textContent).toContain(mockToDelete.emailOrDomain);
   });
+
+  it.each([
+    ['email', 'to-delete@example.com'],
+    ['domain', '@example.com'],
+  ])(
+    'explains for a %s that only new registrations are blocked, not existing access',
+    (_, emailOrDomain) => {
+      const fixture = create({ id: 2, emailOrDomain } as UserEmailWhitelistDTO);
+
+      const text: string = fixture.nativeElement
+        .querySelector('.manager-invitation-delete__modal')
+        .textContent.replace(/\s+/g, ' ');
+
+      expect(text).toContain('Neue Registrierungen');
+      expect(text).toContain('nicht mehr möglich');
+      expect(text).toContain('behalten ihren Zugang');
+      expect(text).toContain('Netzwerkberater entfernen');
+      expect(text).not.toContain('entzogen');
+    },
+  );
 
   it('submits form, calls API, emits entity, closes modal', () => {
     const fixture = create();
