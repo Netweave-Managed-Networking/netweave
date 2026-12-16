@@ -15,9 +15,7 @@
     />
   </label>
 
-  <div
-    class="members__container rounded-box border border-base-content/5 bg-base-100"
-  >
+  <div class="members__container rounded-box border border-base-content/5 bg-base-100">
     @if (membersResponse.isLoading()) {
       <div class="members__loading flex justify-center p-8">
         <span class="loading loading-spinner loading-lg"></span>
@@ -34,20 +32,13 @@
             role="row"
             class="members__legend grid grid-cols-2 gap-4 px-4 py-3 text-sm font-semibold text-base-content/70 border-b border-base-content/5"
           >
-            <span role="columnheader" class="members__legend-email"
-              >E-Mail</span
-            >
-            <span role="columnheader" class="members__legend-name"
-              >Organisation</span
-            >
+            <span role="columnheader" class="members__legend-email">E-Mail</span>
+            <span role="columnheader" class="members__legend-name">Organisation</span>
           </div>
         </div>
         <div role="rowgroup" class="members__list">
           @for (member of members(); track member.id) {
-            <app-member-list-item
-              class="members__item even:bg-base-200"
-              [member]="member"
-            />
+            <app-member-list-item class="members__item even:bg-base-200" [member]="member" />
           }
         </div>
       </div>
@@ -73,9 +64,7 @@
         >
           «
         </button>
-        <button type="button" class="join-item btn btn-disabled">
-          Seite {{ page() }} / {{ totalPages() }}
-        </button>
+        <button type="button" class="join-item btn btn-disabled">Seite {{ page() }} / {{ totalPages() }}</button>
         <button
           type="button"
           class="members__next-page join-item btn"

@@ -3,11 +3,7 @@
     <div class="tooltip-content font-bold">
       {{ disabled() ? disabledReason() : 'Entfernen' }}
     </div>
-    <button
-      class="user-remove__open btn btn-square"
-      [disabled]="disabled()"
-      (click)="urModalRemove.showModal()"
-    >
+    <button class="user-remove__open btn btn-square" [disabled]="disabled()" (click)="urModalRemove.showModal()">
       <icon-trash />
     </button>
   </div>
@@ -36,10 +32,7 @@
 
         @if (loadingState() === 'error') {
           <div role="alert" class="alert alert-error">
-            <span
-              >Der Netzwerkberater konnte nicht entfernt werden. Bitte versuche
-              es erneut.</span
-            >
+            <span>Der Netzwerkberater konnte nicht entfernt werden. Bitte versuche es erneut.</span>
           </div>
         }
       </div>

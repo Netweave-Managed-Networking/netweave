@@ -1,7 +1,5 @@
 <div class="priority-ranker flex flex-col gap-2">
-  <span
-    class="priority-ranker__label priority-ranker__label--high text-xs font-medium text-base-content/60"
-  >
+  <span class="priority-ranker__label priority-ranker__label--high text-xs font-medium text-base-content/60">
     Hohe Priorität
   </span>
 
@@ -29,9 +27,7 @@
         aria-valuemax="100"
         [attr.aria-valuenow]="showPriorities() ? priorityOf(item) : null"
         [attr.aria-valuetext]="
-          showPriorities()
-            ? 'Priorität ' + priorityOf(item) + ' von 100'
-            : 'Noch nicht priorisiert'
+          showPriorities() ? 'Priorität ' + priorityOf(item) + ' von 100' : 'Noch nicht priorisiert'
         "
         [attr.aria-labelledby]="idPrefix + $index"
         (pointerdown)="startDrag($event, item)"
@@ -57,9 +53,7 @@
         ></span>
 
         @if (showPriorities()) {
-          <span
-            class="priority-ranker__priority badge badge-neutral shrink-0 tabular-nums"
-          >
+          <span class="priority-ranker__priority badge badge-neutral shrink-0 tabular-nums">
             {{ priorityOf(item) }}
           </span>
         }
@@ -67,9 +61,7 @@
     }
   </div>
 
-  <span
-    class="priority-ranker__label priority-ranker__label--low text-xs font-medium text-base-content/60"
-  >
+  <span class="priority-ranker__label priority-ranker__label--low text-xs font-medium text-base-content/60">
     Niedrige Priorität
   </span>
 </div>
