@@ -1,12 +1,10 @@
 <div class="register-confirm">
-  <div
-    class="register-confirm__box bg-base-200 border-base-300 rounded-box w-sm border p-6 flex flex-col gap-4"
-  >
+  <div class="register-confirm__box bg-base-200 border-base-300 rounded-box w-sm border p-6 flex flex-col gap-4">
     <h2 class="text-lg font-bold">Bitte bestätige deine E-Mail-Adresse</h2>
 
     <p class="register-confirm__email">
-      Wir haben eine Mail an <strong>{{ email }}</strong> geschickt. Klicke auf
-      den Link in der Mail, um deine Registrierung abzuschließen.
+      Wir haben eine Mail an <strong>{{ email }}</strong> geschickt. Klicke auf den Link in der Mail, um deine
+      Registrierung abzuschließen.
     </p>
 
     <p class="register-confirm__spam-hint text-sm opacity-70">
@@ -37,18 +35,12 @@
       }
       @if (resendState() === 'error') {
         <div role="alert" class="register-confirm__error alert alert-error">
-          <span
-            >Die Mail konnte nicht gesendet werden. Bitte versuche es später
-            erneut.</span
-          >
+          <span>Die Mail konnte nicht gesendet werden. Bitte versuche es später erneut.</span>
         </div>
       }
     </div>
 
-    <a
-      class="register-confirm__change-email link"
-      routerLink="/register"
-      [queryParams]="{ email }"
+    <a class="register-confirm__change-email link" routerLink="/register" [queryParams]="{ email }"
       >E-Mail-Adresse ändern</a
     >
   </div>

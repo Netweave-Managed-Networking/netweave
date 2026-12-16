@@ -9,11 +9,7 @@
   @if (number(); as number) {
     <span
       class="likert-question__number flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors duration-150"
-      [class]="
-        answered()
-          ? 'bg-neutral text-neutral-content'
-          : 'border border-base-content/20 text-base-content/50'
-      "
+      [class]="answered() ? 'bg-neutral text-neutral-content' : 'border border-base-content/20 text-base-content/50'"
       aria-hidden="true"
     >
       {{ number }}
@@ -29,9 +25,7 @@
       <input
         type="range"
         class="likert-question__range range range-sm w-full"
-        [class]="
-          answered() ? 'range-neutral' : 'text-base-content/25 [--range-fill:0]'
-        "
+        [class]="answered() ? 'range-neutral' : 'text-base-content/25 [--range-fill:0]'"
         min="0"
         [max]="steps.length - 1"
         step="1"
@@ -48,11 +42,7 @@
           @for (step of steps; track step.answer) {
             <span
               class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-150"
-              [class]="
-                value() === step.answer
-                  ? 'size-2 bg-neutral'
-                  : 'size-1 bg-base-content/25'
-              "
+              [class]="value() === step.answer ? 'size-2 bg-neutral' : 'size-1 bg-base-content/25'"
               [style.left.%]="step.position"
             ></span>
           }
@@ -75,9 +65,7 @@
               (click)="select(step.answer)"
             >
               <span class="opacity-70">stimmt</span><br />
-              <span [class]="selected ? 'font-bold' : 'font-medium'">{{
-                step.label
-              }}</span>
+              <span [class]="selected ? 'font-bold' : 'font-medium'">{{ step.label }}</span>
             </button>
           }
         </div>
