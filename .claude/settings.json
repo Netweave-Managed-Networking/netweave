@@ -10,9 +10,36 @@
   "enabledPlugins": {
     "nx@nx-claude-plugins": true
   },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Edit(./.env)",
+      "Edit(./**/.env)",
+      "Read(./**/*.tfstate*)",
+      "Read(./**/*.tfvars)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./.npmrc)",
+      "Read(./**/.npmrc)",
+      "Read(./**/*.ovpn)",
+      "Read(~/.zsh_history)",
+      "Read(~/.bash_history)",
+      "Edit(./**/*.tfstate*)",
+      "Edit(./**/*.tfvars)",
+      "Edit(./**/*.jks)",
+      "Edit(./**/*.keystore)",
+      "Edit(./.npmrc)",
+      "Edit(./**/.npmrc)",
+      "Edit(./**/*.ovpn)",
+      "Edit(~/.zsh_history)",
+      "Edit(~/.bash_history)"
+    ]
+  },
   "sandbox": {
+    "enabled": true,
     "filesystem": {
-      "allowRead": ["/tmp/.nx", "~/.nx"],
+      "allowRead": ["/tmp/.nx", "~/.nx", "./.env.example"],
       "allowWrite": ["/tmp/.nx", "~/.nx"]
     },
     "network": {
