@@ -34,7 +34,8 @@
       "Edit(./**/*.ovpn)",
       "Edit(~/.zsh_history)",
       "Edit(~/.bash_history)"
-    ]
+    ],
+    "allow": ["Read(./.env.example)", "Edit(./.env.example)"]
   },
   "sandbox": {
     "enabled": true,
