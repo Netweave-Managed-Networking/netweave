@@ -9,6 +9,12 @@ How the engineering skills should consume this repo's domain documentation when 
 
 If any of these files don't exist, **proceed silently**. The `/domain-modeling` skill creates them lazily when terms or decisions actually get resolved.
 
+## Software only
+
+This public repo describes the open-source software. Keep out facts about a specific installation or organisation: servers, domains, providers, customers, projects, team. Hosting advice is fine as a tip (`docs/self-hosting.md`), with example values.
+
+Test: would someone else running Netweave find the sentence false? Then it doesn't belong here.
+
 ## The glossary is under review
 
 The glossary is under review. Where it disagrees with the code, flag the conflict; don't silently follow either side.

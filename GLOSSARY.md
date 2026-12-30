@@ -18,17 +18,6 @@ Jeder [Netzwerkberater](#netzwerkberater) hat genau eine Rolle: Admin, [Editor](
 
 ---
 
-### Aktive Pilotteilnehmer
-
-Code: — (Projektbegriff, kein Gegenstück im System)
-
-[Netzwerkteilnehmer](#netzwerkteilnehmer), die während einer [Pilotphase](#pilotphase) gezielt angesprochen werden und sich bereit erklärt haben, die Pilotphase aktiv mitzugestalten (z. B. durch Interviews, Usability-Tests oder Feedback-Termine).
-
-- Jeder aktive Pilotteilnehmer ist ein [Netzwerkteilnehmer](#netzwerkteilnehmer), aber nicht jeder Netzwerkteilnehmer ist aktiver Pilotteilnehmer.
-- Gegenstück: [Passive Pilotteilnehmer](#passive-pilotteilnehmer)
-
----
-
 ### Aktualisierungserinnerung
 
 Code: `MemberUpdateReminder`
@@ -68,20 +57,6 @@ Maß dafür, wie gut die [Ressourcen](#ressource) eines [potenziellen Matches](#
 - Der Mittelwert über alle diese Kategorien heißt **durchschnittliche Bedarfsdeckung** (Code: `Matching.score`); er fließt nicht in die [Gesamtpassung](#gesamtpassung) ein.
 - Gerichtet: Die Bedarfsdeckung von A durch B ist unabhängig von der Bedarfsdeckung von B durch A.
 - Wichtigster Bestandteil der [Gesamtpassung](#gesamtpassung); berücksichtigt weder [Organisationskultur](#organisationskultur) noch [Ökologische Weltanschauung](#ökologische-weltanschauung).
-
----
-
-### Betreiber
-
-_Synonyme:_ **Netweave-Betreiber**
-
-Code: — (kein Gegenstück im System)
-
-Das Netweave-Team, das alle Instanzen des [Netweave-Systems](#netweave) bereitstellt, konfiguriert und bei Problemen eingreift.
-
-- Betreiber sind keine [Netzwerkberater](#netzwerkberater) und haben in den Instanzen der Kunden kein Profil.
-- Zugriff erfolgt bei Bedarf über die Infrastruktur, nicht über die Anwendung.
-- Legen pro Instanz fest, wer [Hauptadmin](#hauptadmin) ist oder wird.
 
 ---
 
@@ -202,13 +177,25 @@ Bestimmt, welche [potenziellen Matches](#potenzielles-match) zu [Empfehlungen](#
 
 Code: `isOwner`
 
-Genau ein [Admin](#admin) pro Instanz des [Netweave-Systems](#netweave), der weder herabgestuft noch entfernt werden kann.\
-In der Regel die verantwortliche Person beim Kunden (z. B. bei der Stadt Langenhagen).
+Genau ein [Admin](#admin) pro Instanz des [Netweave-Systems](#netweave), der weder herabgestuft noch entfernt werden kann.
 
 - Stellt sicher, dass eine Instanz nie ohne [Admin](#admin) ist.
-- Wird von den [Betreibern](#betreiber) festgelegt, ist aber selbst kein [Betreiber](#betreiber). Ohne diese Festlegung wird der erste [Admin](#admin), der seine [E-Mail-Bestätigung](#e-mail-bestätigung) abschließt, automatisch Hauptadmin.
-- Kann nur durch die [Betreiber](#betreiber) geändert werden, nicht in der Anwendung.
+- Wird über die [Instanzkonfiguration](#instanzkonfiguration) festgelegt. Ohne diese Festlegung wird der erste [Admin](#admin), der seine [E-Mail-Bestätigung](#e-mail-bestätigung) abschließt, automatisch Hauptadmin.
+- Kann nur über die [Instanzkonfiguration](#instanzkonfiguration) geändert werden, nicht in der Anwendung.
 - Keine eigene Rolle, sondern eine Eigenschaft eines [Admins](#admin).
+
+---
+
+## I
+
+### Instanzkonfiguration
+
+Code: Umgebungsvariablen, z. B. `OWNER_EMAIL`, `REGISTRATION_WHITELIST`, `RANKING_STRATEGY`
+
+Einstellungen einer Instanz des [Netweave-Systems](#netweave), die außerhalb der Anwendung gesetzt werden.
+
+- Manche lassen sich nur hier setzen (z. B. [Hauptadmin](#hauptadmin), [Ranking-Strategie](#ranking-strategie)), andere in der Anwendung ergänzen oder überschreiben (z. B. [Registrierungsfreigaben](#registrierungsfreigabe), Mail-Einstellungen).
+- Wer sie setzt, ist kein Begriff der Software und hat in der Anwendung kein Gegenstück.
 
 ---
 
@@ -252,9 +239,7 @@ Einmalige Ausführung des [Matchings](#matching) für das gesamte [Netzwerk](#ne
 
 Code: `netweave` (Projektname)
 
-bezeichnet A) Das **Netweave-Projekt** oder B) das **Netweave-System**.
-
-_In diesem EIntrag wird das Netweave-System beschrieben._
+_Synonyme:_ **Netweave-System**
 
 Softwareplattform zur automatisierten ressourcen- und bedarfsorientierten  
 Vernetzung von [Netzwerkteilnehmern](#netzwerkteilnehmer).
@@ -336,32 +321,6 @@ Fließt als weicher Faktor in die [Gesamtpassung](#gesamtpassung) und in [Empfeh
 
 ## P
 
-### Passive Pilotteilnehmer
-
-Code: — (Projektbegriff, kein Gegenstück im System)
-
-[Netzwerkteilnehmer](#netzwerkteilnehmer), die während einer [Pilotphase](#pilotphase) das [Netweave-System](#netweave) nutzen (z. B. den [Fragebogen](#fragebogen) ausfüllen), aber nicht direkt vom Netweave-Projekt befragt werden.
-
-- Erkenntnisse über sie entstehen nur indirekt, z. B. aus ihren Antworten, Abschluss- und Abbruchquoten oder freiwilligem Feedback.
-- Gegenstück: [Aktive Pilotteilnehmer](#aktive-pilotteilnehmer)
-
----
-
-### Pilotphase
-
-Code: — (Projektbegriff, kein Gegenstück im System)
-
-_Synonyme:_ **Testphase** (nicht im Sinne von Softwaretests/QA)
-
-Zeitlich begrenzter Einsatz des [Netweave-Systems](#netweave) mit einem realen Netzwerk.\
-Ein realer [Netzwerkberater](#netzwerkberater) betreibt das Netzwerk, reale [Netzwerkteilnehmer](#netzwerkteilnehmer) füllen den [Fragebogen](#fragebogen) aus und erhalten [Empfehlungen](#empfehlung).
-
-Ziel: Erkenntnisse über Nutzen, Bedienbarkeit und Qualität des [Matchings](#matching) unter realen Bedingungen gewinnen.
-
-Erste Pilotphase: Stadt Langenhagen als [Netzwerkberater](#netzwerkberater).
-
----
-
 ### Potenzielles Match
 
 Code: `potentialMatch`  
@@ -379,7 +338,7 @@ _Vermeiden:_ potenzielle Empfehlung
 
 Code: `RankingStrategy`
 
-Regel, nach der aus den [potenziellen Matches](#potenzielles-match) eines [suchenden Netzwerkteilnehmers](#suchender-netzwerkteilnehmer) die [Empfehlungen](#empfehlung) ausgewählt werden. Wird pro Instanz durch die [Betreiber](#betreiber) festgelegt.
+Regel, nach der aus den [potenziellen Matches](#potenzielles-match) eines [suchenden Netzwerkteilnehmers](#suchender-netzwerkteilnehmer) die [Empfehlungen](#empfehlung) ausgewählt werden. Wird pro Instanz über die [Instanzkonfiguration](#instanzkonfiguration) festgelegt.
 
 - **Je Kategorie** (`category-separation`): Top 3 je [Ressourcenkategorie](#ressourcenkategorie), in der ein [Bedarf](#bedarf) besteht
 - **Beste Kategorie** (`max-category`): Top 3 insgesamt, bewertet nach der jeweils am besten passenden [Ressourcenkategorie](#ressourcenkategorie)
@@ -405,7 +364,7 @@ _Vermeiden:_ Zugangslink (veraltet), Einladung (für Netzwerkberater)
 
 Erlaubnis, sich als [Netzwerkberater](#netzwerkberater) zu [registrieren](#registrierung): eine E-Mail-Adresse oder eine ganze E-Mail-Domäne, zusammen mit der Rolle, die bei der Registrierung vergeben wird.
 
-- Wird von einem [Admin](#admin) verwaltet oder von den [Betreibern](#betreiber) für eine Instanz vorgegeben.
+- Wird von einem [Admin](#admin) verwaltet oder über die [Instanzkonfiguration](#instanzkonfiguration) vorgegeben.
 - Auch eine Domänen-Freigabe kann jede Rolle vergeben, einschließlich [Admin](#admin).
 - Die Rolle wird nur bei der [Registrierung](#registrierung) übernommen; spätere Änderungen der Freigabe wirken nicht auf bestehende Netzwerkberater.
 - Regelt nur, wer sich registrieren darf. Das Löschen einer Registrierungsfreigabe entfernt keine bestehenden Netzwerkberater; dafür gibt es „Netzwerkberater entfernen“.
@@ -493,4 +452,3 @@ Derzeit hat ein Viewer im System noch dieselben Rechte wie ein [Editor](#editor)
 | [Netzwerkberater](#netzwerkberater)       | Fachliche Bezeichnung für Admin / Editor / Viewer                     |
 | [Netzwerkteilnehmer](#netzwerkteilnehmer) | Teilnehmer am Netzwerk, meist eine Organisation                       |
 | Organisation                              | kein eigener Begriff, siehe [Netzwerkteilnehmer](#netzwerkteilnehmer) |
-| [Betreiber](#betreiber)                   | Netweave-Team, außerhalb der Instanzen                                |
