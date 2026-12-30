@@ -98,7 +98,7 @@ export class MailSettingsComponent {
   }
 
   protected async submit() {
-    if (this.settingsForm().errors().length > 0) return;
+    if (this.settingsForm().invalid()) return;
 
     this.saveState.set('pending');
     const model = this.settingsModel();

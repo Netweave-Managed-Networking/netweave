@@ -104,6 +104,15 @@ describe('MailSettingsComponent', () => {
     );
   });
 
+  it('blocks saving while a field is invalid', async () => {
+    const fixture = await create({ ...mockConfig, host: '' });
+
+    const submit = fixture.nativeElement.querySelector(
+      '.mail-settings__submit',
+    ) as HTMLButtonElement;
+    expect(submit.disabled).toBe(true);
+  });
+
   it('shows error feedback when saving fails', async () => {
     const fixture = await create();
 

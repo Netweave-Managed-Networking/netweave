@@ -103,9 +103,7 @@
     <div class="flex items-center gap-2 pt-2">
       <button
         class="mail-settings__submit btn btn-accent"
-        [disabled]="
-          settingsForm().errors().length > 0 || saveState() === 'pending'
-        "
+        [disabled]="settingsForm().invalid() || saveState() === 'pending'"
         (click)="submit()"
       >
         Speichern
