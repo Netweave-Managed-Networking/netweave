@@ -90,7 +90,7 @@ const caughtMail = async (to: string): Promise<MailpitMessage> => {
         WEB_APP_URL: 'http://localhost:4200',
         SMTP_HOST: new URL(MAILCATCHER_URL as string).hostname,
         SMTP_PORT,
-        SMTP_SECURE: 'false',
+        SMTP_TLS_MODE: 'none',
         SMTP_USER: '',
         SMTP_PASSWORD: '',
       });

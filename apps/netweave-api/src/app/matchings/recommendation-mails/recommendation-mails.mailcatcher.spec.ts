@@ -153,7 +153,7 @@ const caughtMail = async (to: string): Promise<MailpitMessage> => {
         SEND_RECOMMENDATION_MAILS: 'true',
         SMTP_HOST: new URL(MAILCATCHER_URL as string).hostname,
         SMTP_PORT,
-        SMTP_SECURE: 'false',
+        SMTP_TLS_MODE: 'none',
         SMTP_USER: '',
         SMTP_PASSWORD: '',
       });

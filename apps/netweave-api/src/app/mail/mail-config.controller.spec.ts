@@ -25,7 +25,7 @@ const mockAuthUser: UserAuthDTO = {
 const mockConfig: MailConfigDTO = {
   host: 'smtp.example.com',
   port: 587,
-  secure: true,
+  tlsMode: 'starttls',
   authUser: 'smtp-user',
   hasPassword: true,
   fromName: 'Netweave',
@@ -81,7 +81,7 @@ describe('MailConfigController', () => {
       const dto: MailConfigUpdateDTO = {
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPass: 'secret',
         fromName: 'Netweave',

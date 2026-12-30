@@ -1,3 +1,4 @@
+import { SmtpTlsMode } from '@netweave/api-types';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../db/entity/base/base.entity';
 import { User } from '../users/user.entity';
@@ -14,8 +15,8 @@ export class MailConfig extends BaseEntity {
   @Column()
   declare public port: number;
 
-  @Column({ default: false })
-  declare public secure: boolean;
+  @Column({ name: 'tls_mode', type: 'varchar' })
+  declare public tlsMode: SmtpTlsMode;
 
   @Column({ name: 'auth_user', type: 'varchar', nullable: true })
   declare public authUser: string | null;

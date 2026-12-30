@@ -1,10 +1,14 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MailConfigDTO, MailConfigUpdateDTO } from '@netweave/api-types';
 import { Repository } from 'typeorm';
 import { encryptSecret } from './crypto.util';
 import { MailConfig } from './mail-config.entity';
-import { MailService } from './mail.service';
+import {
+  isTlsModeAllowedByNodeEnv,
+  MailService,
+  TLS_MODE_NOT_ALLOWED_MESSAGE,
+} from './mail.service';
 
 @Injectable()
 export class MailConfigService {
@@ -26,7 +30,7 @@ export class MailConfigService {
         id: true,
         host: true,
         port: true,
-        secure: true,
+        tlsMode: true,
         authUser: true,
         authPassEncrypted: true,
         fromName: true,
@@ -39,7 +43,7 @@ export class MailConfigService {
       return {
         host: row.host,
         port: row.port,
-        secure: row.secure,
+        tlsMode: row.tlsMode,
         authUser: row.authUser,
         hasPassword: !!row.authPassEncrypted,
         fromName: row.fromName,
@@ -52,7 +56,7 @@ export class MailConfigService {
     return {
       host: effective.host,
       port: effective.port,
-      secure: effective.secure,
+      tlsMode: effective.tlsMode,
       authUser: effective.authUser ?? null,
       hasPassword: !!effective.authPass,
       fromName: effective.fromName,
@@ -65,6 +69,10 @@ export class MailConfigService {
     dto: MailConfigUpdateDTO,
     updatedById: number,
   ): Promise<MailConfigDTO> {
+    if (!isTlsModeAllowedByNodeEnv(dto.tlsMode)) {
+      throw new BadRequestException(TLS_MODE_NOT_ALLOWED_MESSAGE);
+    }
+
     const existing = await this.repository.findOne({
       where: {},
       order: { id: 'ASC' },
@@ -86,7 +94,7 @@ export class MailConfigService {
       id: existing?.id,
       host: dto.host,
       port: dto.port,
-      secure: dto.secure,
+      tlsMode: dto.tlsMode,
       authUser: dto.authUser || null,
       authPassEncrypted,
       fromName: dto.fromName,
