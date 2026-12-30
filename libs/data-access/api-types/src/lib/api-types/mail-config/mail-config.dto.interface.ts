@@ -1,7 +1,9 @@
+import { SmtpTlsMode } from './smtp-tls-mode.type';
+
 export interface MailConfigDTO {
   host: string;
   port: number;
-  secure: boolean;
+  tlsMode: SmtpTlsMode;
   authUser: string | null;
   hasPassword: boolean;
   fromName: string;
