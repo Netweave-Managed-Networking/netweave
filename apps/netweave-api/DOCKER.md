@@ -3,10 +3,10 @@
 ## Environment Variables
 
 All variables are loaded from a `.env` file at the **workspace root**.
-Copy `.env.example` and fill in real values before running anything:
+Copy `env.example` and fill in real values before running anything:
 
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
 ---

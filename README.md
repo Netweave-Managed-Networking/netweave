@@ -22,10 +22,10 @@ Run Netweave locally from source ([2A.](#2a-recommended-run-from-source)). It us
 2. Create the local environment file:
 
    ```sh
-   cp .env.example .env
+   cp env.example .env
    ```
 
-3. Fill in the values in `.env`; `.env.example` documents every variable. At
+3. Fill in the values in `.env`; `env.example` documents every variable. At
    minimum, configure the PostgreSQL connection, `JWT_SECRET`, and the mail
    settings. Set `SEND_MAIL_ACTIVATED=false` when you do not want the
    application to send mail during local development.
