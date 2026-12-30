@@ -11,13 +11,11 @@ on:
       - develop
 
 jobs:
-  test-api:
-    name: Test API
+  check:
+    name: Lint, Typecheck, Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -28,53 +26,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Test netweave-api
-        run: npm exec nx test netweave-api
-
-  test-web:
-    name: Test Web
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Test netweave-web
-        run: npm exec nx test netweave-web
-
-  # TODO re-add ones there is anything inside that library again, seemingly the pipeline cannot have empty tests
-  # test-ui-design:
-  #   name: Test UI Design
-  # ...
-
-  test-ui-icons:
-    name: Test UI Icons
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Test ui icons
-        run: npm exec nx test icons
+      - name: Run npm run check
+        run: npm run check
 
   test-api-e2e:
     name: Test API E2E
@@ -158,13 +111,12 @@ jobs:
   test-summary:
     name: Test Summary
     runs-on: ubuntu-latest
-    needs: [test-api, test-web, test-api-e2e, test-web-e2e]
+    needs: [check, test-api-e2e, test-web-e2e]
     if: always()
     steps:
       - name: Check test results
         run: |
-          if [ "${{ needs.test-api.result }}" == "failure" ] || \
-             [ "${{ needs.test-web.result }}" == "failure" ] || \
+          if [ "${{ needs.check.result }}" == "failure" ] || \
              [ "${{ needs.test-api-e2e.result }}" == "failure" ] || \
              [ "${{ needs.test-web-e2e.result }}" == "failure" ]; then
             echo "❌ One or more test jobs failed"

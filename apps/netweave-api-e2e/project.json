@@ -12,6 +12,13 @@
         "passWithNoTests": true
       },
       "dependsOn": ["netweave-api:build"]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc -p apps/netweave-api-e2e/tsconfig.json --noEmit"],
+        "parallel": false
+      }
     }
   }
 }

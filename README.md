@@ -2,7 +2,7 @@
 
 ## About
 
-See our [Glossary](./docs/glossary.md) or [Use Case Diagram](./docs/use-case-diagram.puml)
+See our [Glossary](./GLOSSARY.md) or [Use Case Diagram](./docs/use-case-diagram.puml)
 
 ## How to get started
 
@@ -11,8 +11,9 @@ Run Netweave locally from source ([2A.](#2a-recommended-run-from-source)). It us
 
 ### 1. Shared setup
 
-1. Install Node.js and npm, then install the project dependencies from the
-   repository root:
+1. Install Node.js (22.22.1 or newer) and npm, then install the project
+   dependencies from the repository root (this also installs the pre-commit
+   hook, see [Check the repo](#check-the-repo)):
 
    ```sh
    npm ci
@@ -30,10 +31,15 @@ Run Netweave locally from source ([2A.](#2a-recommended-run-from-source)). It us
    application to send mail during local development.
 
 4. Only whitelisted emails can register. On a fresh instance, set
-   `REGISTRATION_WHITELIST` (e.g. `you@example.com:admin`) so the first admin
-   can register. More emails and domains, each with an optional role, can then
-   be allowed from the settings page. New users get the role `viewer` unless
-   their whitelist entry says otherwise.
+   `OWNER_EMAIL` (e.g. `you@example.com`) so the owner can register as admin.
+   More emails and domains, each with an optional role, can then be allowed
+   from the settings page or via `REGISTRATION_WHITELIST`. New users get the
+   role `viewer` unless their whitelist entry says otherwise.
+
+   The owner is the one account per instance that no other account can remove
+   or change the role of. To transfer the ownership, set `OWNER_EMAIL` to
+   another registered account and restart the api. Without `OWNER_EMAIL`, the
+   first admin to verify their email becomes the owner.
 
 <br />
 
@@ -104,6 +110,21 @@ To inspect the available targets for either application, run:
 
 <br />
 
+### Check the repo
+
+To run lint, typecheck and unit tests for all projects (e2e tests are not
+included), run:
+
+```sh
+  npm run check
+```
+
+CI runs the same command on every pull request. A pre-commit hook formats
+staged files with Prettier and runs the same checks for the projects your
+change affects.
+
+<br />
+
 ### Add Projects
 
 Use Nx generators to create new libraries, components, services, ...:
@@ -151,7 +172,7 @@ Wipes all members, invitations, matchings and update reminders and refills them 
 npm run db:seed
 ```
 
-Requires `SEED_ALLOWED=true` in `.env` and at least one registered admin, who becomes the inviter of all seeded members.
+Requires `DB_SEED_ALLOWED=true` in `.env` and at least one registered admin, who becomes the inviter of all seeded members.
 
 <br /><br />
 
@@ -258,7 +279,9 @@ The web container needs no API URL: the frontend calls the relative `/api`, and 
    - proxy files are only updated if pushed to `main` branch, though. This is because otherwise every branch would just overwrite it. So only main is able to do so (configured in deploy.yml:`Copy proxy to VPS`)
 3. it verifies that both images exist and that no container of any instance on the server is exited or restarting.
 
-Secrets: `VPS_HOST`, `VPS_SSH_PORT`, `VPS_USER`, `VPS_SSH_KEY`, `GHCR_TOKEN`.
+Secrets: `VPS_HOST`, `VPS_SSH_PORT`, `VPS_USER`, `VPS_SSH_KEY`, `GHCR_TOKEN`
+
+- to renew `GHCR_TOKEN`, create: [PATs (classic)](https://github.com/settings/tokens) and fill: [Netweave Secrets](https://github.com/Netweave-Managed-Networking/netweave/settings/secrets/actions).
 
 <br />
 
@@ -319,7 +342,7 @@ Example values: `INSTANCE_NAME=dummy`, domain `dummy.netweave.de`, branch `devel
    - `DB_HOST=db` and `DB_PORT=5432` (always set like this)
    - `DB_USER=netweave_dummy_user`, `DB_PASSWORD` and `DB_DB=netweave_dummy_db`, (new for the instance, generate random password, e.g. `openssl rand -hex 24`)
    - `JWT_SECRET`, (new for the instance, e.g. from `openssl rand -base64 48`)
-   - `REGISTRATION_WHITELIST` (use email for the first admin, which then can register)
+   - `OWNER_EMAIL` (email of the owner, who then can register as admin)
    - Mail decided per instance:
      - `SEND_MAIL_ACTIVATED` (if `true`, check `SEQUENTIAL_TEST_MAIL_CRON_SCHEDULE` / `SEQUENTIAL_TEST_MAIL_RECEIVER` and `SEND_RECOMMENDATION_MAILS`)
      - `RECOMMENDATION_SNEAK_PEEK_MAIL` (if set, will receive recommendations)
@@ -345,4 +368,4 @@ Example values: `INSTANCE_NAME=dummy`, domain `dummy.netweave.de`, branch `devel
 6. **Check.**
    - `docker ps` shows `netweave-dummy-api-1`, `netweave-dummy-web-1` and `netweave-dummy-db-1` running.
    - `https://dummy.netweave.de` loads with a valid certificate, which Caddy requests after the reload.
-   - The first admin from `REGISTRATION_WHITELIST` can register.
+   - The owner from `OWNER_EMAIL` can register.

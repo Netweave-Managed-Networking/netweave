@@ -4,7 +4,7 @@ import {
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { UserAuthDTO, UserDTO } from '@netweave/api-types';
+import { RegistrationDTO, UserAuthDTO, UserDTO } from '@netweave/api-types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from './auth.service';
 
@@ -41,15 +41,13 @@ describe('AuthService', () => {
     expect(service).toBeDefined();
   });
 
-  it('should register and mark authenticated', () => {
-    const response = mockUserAuthDTO;
+  it('should register without marking authenticated', () => {
+    const response: RegistrationDTO = { email: mockUserAuthDTO.user.email };
+    let result: RegistrationDTO | undefined;
 
     service
       .register(mockUserAuthDTO.user.email, 'password')
-      .subscribe((res) => {
-        expect(res).toEqual(response);
-        expect(service.me()).toBe(mockUserAuthDTO.user);
-      });
+      .subscribe((res) => (result = res));
 
     const req = httpMock.expectOne('/api/auth/register');
     expect(req.request.method).toBe('POST');
@@ -58,6 +56,10 @@ describe('AuthService', () => {
       password: 'password',
     });
     req.flush(response);
+
+    // asserted outside subscribe: a failing expect inside a subscriber is swallowed by rxjs and does not fail the test
+    expect(result).toEqual(response);
+    expect(service.me()).toBe('unauthenticated');
   });
 
   it('should login and mark authenticated', () => {

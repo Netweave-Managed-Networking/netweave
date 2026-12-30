@@ -10,6 +10,7 @@ import { MailConfig } from '../../mail/mail-config.entity';
 import { MailService } from '../../mail/mail.service';
 import { Member } from '../../members/member.entity';
 import { MembersService } from '../../members/members.service';
+import { CULTURE_HINTS } from './culture-hints';
 import { RecommendationMailsService } from './recommendation-mails.service';
 
 /**
@@ -75,11 +76,19 @@ const match = (memberId: number) => ({
   rankingScore: 80,
   matchingScore: 80,
   cultureScore: null,
+  viewOfEnvironmentScore: null,
+  viewOfNatureScore: null,
 });
 
 const recommendations: RecommendationsDTO = {
   strategy: 'mixed, to see both layouts',
-  weights: { matching: 80, culture: 20, nep: 0 },
+  weights: {
+    matching: 80,
+    culture: 10,
+    viewOfEnvironment: 5,
+    viewOfNature: 5,
+    nep: 0,
+  },
   members: [
     // category-separation layout
     {
@@ -189,7 +198,7 @@ const caughtMail = async (to: string): Promise<MailpitMessage> => {
       expect(mail.HTML).not.toContain('Schreinermeister');
       // only for the match with culture answers, and only once
       expect(mail.HTML).toContain('Hinweise zur kulturellen Stimmigkeit');
-      expect(mail.HTML.match(/Clan -&gt; Hierarchie/g)).toHaveLength(1);
+      expect(mail.HTML.split(CULTURE_HINTS.G.S)).toHaveLength(2);
     });
 
     it('delivers the overall mail with the resources of the best category', async () => {

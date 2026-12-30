@@ -1,6 +1,10 @@
 {
   "name": "@netweave/api-types",
   "version": "0.0.1",
-  "peerDependencies": {},
+  "peerDependencies": {
+    "class-validator": "^0.15.1",
+    "class-transformer": "^0.5.1",
+    "@netweave/utils": "0.0.1"
+  },
   "sideEffects": false
 }
