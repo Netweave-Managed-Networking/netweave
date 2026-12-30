@@ -44,7 +44,7 @@ Caddy requests and renews a Let's Encrypt certificate for every domain in a site
 
 1. **DNS.** Point the domain, e.g. `netweave.example.com`, to the server.
 
-2. **Instance directory.** Create a directory with a copy of `docker-compose.yml` and a `.env` based on `.env.example`, which documents every variable. Restrict the `.env` with `chmod 600`. Worth checking:
+2. **Instance directory.** Create a directory with a copy of `docker-compose.yml` and a `.env` based on `env.example`, which documents every variable. Restrict the `.env` with `chmod 600`. Worth checking:
    - `INSTANCE_NAME`: unique per server; lowercase letters, digits and hyphens. Changing it later changes the volume name, so the instance would start with an empty database.
    - `IMAGE_TAG`: the image tag to run
    - `DB_PUBLISHED_PORT`: unique per server
