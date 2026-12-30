@@ -5,7 +5,7 @@ Die Freigabe legt initial auch die Rolle fest. Diese kann später angepasst werd
 
 Persönliche, einmalige Zugangslinks gibt es nicht.
 Domänen-Freigaben erlauben es, eine ganze Organisation (z. B. alle Adressen einer Stadtverwaltung) freizuschalten, ohne dass ein Admin jede Person einzeln anlegt.
-Außerdem gibt es keinen Link, der weitergegeben werden oder verloren gehen könnte. Freigaben, die die Betreiber über die Konfiguration einer Instanz setzen, ermöglichen die erste Registrierung, bevor es einen Admin gibt.
+Außerdem gibt es keinen Link, der weitergegeben werden oder verloren gehen könnte. Freigaben, die über die Instanzkonfiguration gesetzt werden, ermöglichen die erste Registrierung, bevor es einen Admin gibt.
 
 ## Considered Options
 
