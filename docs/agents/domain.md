@@ -15,8 +15,9 @@ The glossary is under review. Where it disagrees with the code, flag the conflic
 
 ## Languages
 
-- **Code and identifiers are English.**
-- **App UI, README and glossary are German.**
+- **Code and identifiers and README are English.**
+- **ADRs are English** (title, body, file name), even where older ones are still German.
+- **App UI and glossary are German.**
 - Each glossary term has (or will get) an English code name. Use that code name in code, and the German term in UI copy and in the glossary. If a term has no English code name yet, flag it rather than inventing one silently.
 
 ## File structure

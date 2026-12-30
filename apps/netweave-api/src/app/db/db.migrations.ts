@@ -27,6 +27,7 @@ import { MemberViewOfEnvironmentAnswersCreate1791500000000 } from './migrations/
 import { UsersAddOwner1791600000000 } from './migrations/1791600000000-users-add-owner';
 import { LlmConfigCreate1791700000000 } from './migrations/1791700000000-llm-config-create';
 import { MembersAddViewOfNature1791800000000 } from './migrations/1791800000000-members-add-view-of-nature';
+import { MailConfigReplaceSecureWithTlsMode1791900000000 } from './migrations/1791900000000-mail-config-replace-secure-with-tls-mode';
 
 export const Migrations = [
   CreateOrganization1776427891713,
@@ -58,4 +59,5 @@ export const Migrations = [
   UsersAddOwner1791600000000,
   LlmConfigCreate1791700000000,
   MembersAddViewOfNature1791800000000,
+  MailConfigReplaceSecureWithTlsMode1791900000000,
 ];

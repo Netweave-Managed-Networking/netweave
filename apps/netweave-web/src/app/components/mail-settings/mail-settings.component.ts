@@ -8,7 +8,14 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
-import { MailConfigDTO, MailConfigUpdateDTO } from '@netweave/api-types';
+import {
+  isSmtpTlsMode,
+  MailConfigDTO,
+  MailConfigUpdateDTO,
+  SMTP_TLS_MODE_DEFAULT_PORTS,
+  SMTP_TLS_MODES,
+  SmtpTlsMode,
+} from '@netweave/api-types';
 import { isEmail } from 'class-validator';
 import { catchError, firstValueFrom, of, take, tap } from 'rxjs';
 import { LoadingState } from '../../types/loading-state.type';
@@ -16,7 +23,7 @@ import { LoadingState } from '../../types/loading-state.type';
 interface MailSettingsFormModel {
   host: string;
   port: number;
-  secure: boolean;
+  tlsMode: SmtpTlsMode;
   noAuth: boolean;
   authUser: string;
   authPass: string;
@@ -26,13 +33,25 @@ interface MailSettingsFormModel {
 
 const EMPTY_MODEL: MailSettingsFormModel = {
   host: '',
-  port: 587,
-  secure: true,
+  port: 465,
+  tlsMode: 'implicit',
   noAuth: false,
   authUser: '',
   authPass: '',
   fromName: 'Netweave',
   fromAddress: '',
+};
+
+const TLS_MODE_LABELS: Record<SmtpTlsMode, string> = {
+  implicit: 'SSL/TLS (Port 465)',
+  starttls: 'STARTTLS (Port 587)',
+  none: 'Unverschlüsselt (in Produktion gesperrt)',
+};
+
+// using the other encrypted mode's port is always a misconfiguration
+const OTHER_ENCRYPTED_MODE_PORT: Partial<Record<SmtpTlsMode, number>> = {
+  implicit: SMTP_TLS_MODE_DEFAULT_PORTS.starttls,
+  starttls: SMTP_TLS_MODE_DEFAULT_PORTS.implicit,
 };
 
 @Component({
@@ -48,6 +67,8 @@ export class MailSettingsComponent {
   protected testState = signal<LoadingState>('initial');
   protected testRecipient = signal('');
   protected hasPassword = signal(false);
+  protected readonly tlsModes = SMTP_TLS_MODES;
+  protected readonly tlsModeLabels = TLS_MODE_LABELS;
 
   protected settingsModel = signal<MailSettingsFormModel>(EMPTY_MODEL);
 
@@ -76,6 +97,15 @@ export class MailSettingsComponent {
         ? null
         : { kind: 'range', message: 'Port muss zwischen 1 und 65535 liegen.' },
     );
+
+    validate(schemaPath.port, ({ value, valueOf }) =>
+      OTHER_ENCRYPTED_MODE_PORT[valueOf(schemaPath.tlsMode)] === Number(value())
+        ? {
+            kind: 'tlsModeMismatch',
+            message: 'Port passt nicht zur gewählten Verschlüsselung.',
+          }
+        : null,
+    );
   });
 
   public constructor() {
@@ -87,7 +117,7 @@ export class MailSettingsComponent {
       this.settingsModel.set({
         host: config.host,
         port: config.port,
-        secure: config.secure,
+        tlsMode: config.tlsMode,
         noAuth: !config.authUser,
         authUser: config.authUser ?? '',
         authPass: '',
@@ -98,7 +128,7 @@ export class MailSettingsComponent {
   }
 
   protected async submit() {
-    if (this.settingsForm().errors().length > 0) return;
+    if (this.settingsForm().invalid()) return;
 
     this.saveState.set('pending');
     const model = this.settingsModel();
@@ -108,7 +138,7 @@ export class MailSettingsComponent {
     const dto: MailConfigUpdateDTO = {
       host: model.host,
       port: Number(model.port),
-      secure: model.secure,
+      tlsMode: model.tlsMode,
       authUser: model.noAuth ? undefined : model.authUser || undefined,
       authPass: model.noAuth ? '' : model.authPass || undefined,
       fromName: model.fromName,
@@ -133,6 +163,17 @@ export class MailSettingsComponent {
         }),
       )
       .subscribe();
+  }
+
+  /** follows the mode with its default port, unless a custom (non-default) port was entered */
+  protected applyDefaultPort(selectedMode: string) {
+    if (!isSmtpTlsMode(selectedMode)) return;
+
+    this.settingsModel.update((current) =>
+      Object.values(SMTP_TLS_MODE_DEFAULT_PORTS).includes(Number(current.port))
+        ? { ...current, port: SMTP_TLS_MODE_DEFAULT_PORTS[selectedMode] }
+        : current,
+    );
   }
 
   protected async sendTestMail() {

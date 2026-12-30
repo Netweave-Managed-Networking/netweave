@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { MailConfigUpdateDTO } from '@netweave/api-types';
 import { Repository } from 'typeorm';
 import { decryptSecret } from './crypto.util';
@@ -47,7 +48,7 @@ describe('MailConfigService', () => {
       repository.findOne?.mockResolvedValue({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPassEncrypted: 'iv:tag:cipher',
         fromName: 'Netweave',
@@ -60,7 +61,7 @@ describe('MailConfigService', () => {
       expect(result).toEqual({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         hasPassword: true,
         fromName: 'Netweave',
@@ -74,7 +75,7 @@ describe('MailConfigService', () => {
       mailService.getEffectiveConfig.mockResolvedValue({
         host: 'localhost',
         port: 1025,
-        secure: false,
+        tlsMode: 'none',
         authUser: undefined,
         authPass: undefined,
         fromName: 'Netweave',
@@ -86,7 +87,7 @@ describe('MailConfigService', () => {
       expect(result).toEqual({
         host: 'localhost',
         port: 1025,
-        secure: false,
+        tlsMode: 'none',
         authUser: null,
         hasPassword: false,
         fromName: 'Netweave',
@@ -100,7 +101,7 @@ describe('MailConfigService', () => {
     const dto: MailConfigUpdateDTO = {
       host: 'smtp.example.com',
       port: 587,
-      secure: true,
+      tlsMode: 'starttls',
       authUser: 'smtp-user',
       authPass: 'new-secret',
       fromName: 'Netweave',
@@ -113,7 +114,7 @@ describe('MailConfigService', () => {
         .mockResolvedValueOnce({
           host: dto.host,
           port: dto.port,
-          secure: dto.secure,
+          tlsMode: dto.tlsMode,
           authUser: dto.authUser,
           hasPassword: true,
           fromName: dto.fromName,
@@ -137,7 +138,7 @@ describe('MailConfigService', () => {
         .mockResolvedValueOnce({
           host: dto.host,
           port: dto.port,
-          secure: dto.secure,
+          tlsMode: dto.tlsMode,
           authUser: dto.authUser,
           fromName: dto.fromName,
           fromAddress: dto.fromAddress,
@@ -158,7 +159,7 @@ describe('MailConfigService', () => {
         .mockResolvedValueOnce({
           host: dto.host,
           port: dto.port,
-          secure: dto.secure,
+          tlsMode: dto.tlsMode,
           authUser: dto.authUser,
           fromName: dto.fromName,
           fromAddress: dto.fromAddress,
@@ -167,7 +168,7 @@ describe('MailConfigService', () => {
       mailService.getEffectiveConfig.mockResolvedValue({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPass: 'env-secret',
         fromName: 'Netweave',
@@ -187,7 +188,7 @@ describe('MailConfigService', () => {
         .mockResolvedValueOnce({
           host: dto.host,
           port: dto.port,
-          secure: dto.secure,
+          tlsMode: dto.tlsMode,
           authUser: dto.authUser,
           fromName: dto.fromName,
           fromAddress: dto.fromAddress,
@@ -198,6 +199,26 @@ describe('MailConfigService', () => {
 
       const saved = repository.save?.mock.calls[0][0];
       expect(saved.authPassEncrypted).toBeNull();
+    });
+
+    it('rejects an unencrypted config in production without saving', async () => {
+      process.env.NODE_ENV = 'production';
+
+      await expect(
+        service.update({ ...dto, tlsMode: 'none' }, 7),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(repository.save).not.toHaveBeenCalled();
+    });
+
+    it('accepts an unencrypted config outside production', async () => {
+      process.env.NODE_ENV = 'development';
+      repository.findOne?.mockResolvedValue({ ...dto, updatedAt: new Date() });
+
+      await service.update({ ...dto, tlsMode: 'none' }, 7);
+
+      expect(repository.save).toHaveBeenCalledWith(
+        expect.objectContaining({ tlsMode: 'none' }),
+      );
     });
   });
 });

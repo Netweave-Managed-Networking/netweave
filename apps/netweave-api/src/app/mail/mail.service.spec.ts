@@ -29,10 +29,12 @@ describe('MailService', () => {
 
     process.env = {
       ...originalEnv,
+      // a local .env (loaded by Nx) may set production, which refuses tlsMode 'none'
+      NODE_ENV: 'test',
       JWT_SECRET: 'test_jwt_secret',
       SMTP_HOST: 'localhost',
       SMTP_PORT: '1025',
-      SMTP_SECURE: 'false',
+      SMTP_TLS_MODE: 'none',
       SMTP_USER: '',
       SMTP_PASSWORD: '',
       MAIL_FROM_NAME: 'Netweave',
@@ -59,7 +61,7 @@ describe('MailService', () => {
       expect(config).toEqual({
         host: 'localhost',
         port: 1025,
-        secure: false,
+        tlsMode: 'none',
         authUser: undefined,
         authPass: undefined,
         fromName: 'Netweave',
@@ -72,7 +74,7 @@ describe('MailService', () => {
       repository.findOne?.mockResolvedValue({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPassEncrypted: encrypted,
         fromName: 'Custom Sender',
@@ -84,7 +86,7 @@ describe('MailService', () => {
       expect(config).toEqual({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPass: 'super-secret',
         fromName: 'Custom Sender',
@@ -109,6 +111,8 @@ describe('MailService', () => {
         host: 'localhost',
         port: 1025,
         secure: false,
+        requireTLS: false,
+        ignoreTLS: true,
         auth: undefined,
       });
       expect(sendMailMock).toHaveBeenCalledWith({
@@ -140,7 +144,7 @@ describe('MailService', () => {
       repository.findOne?.mockResolvedValue({
         host: 'localhost',
         port: 1025,
-        secure: false,
+        tlsMode: 'none',
         authUser: 'smtp-user',
         authPassEncrypted: encryptSecret('wrong-secret'),
         fromName: 'Netweave',
@@ -157,6 +161,64 @@ describe('MailService', () => {
         }),
       );
     });
+  });
+
+  describe('TLS mode', () => {
+    beforeEach(() => {
+      repository.findOne?.mockResolvedValue(null);
+      sendMailMock.mockResolvedValue(undefined);
+    });
+
+    const send = () =>
+      service.sendMail({ to: 'a@example.com', subject: 's', html: 'h' });
+
+    it.each([
+      ['implicit', { secure: true, requireTLS: false, ignoreTLS: false }],
+      ['starttls', { secure: false, requireTLS: true, ignoreTLS: false }],
+      ['none', { secure: false, requireTLS: false, ignoreTLS: true }],
+    ])('maps %s to the nodemailer TLS options', async (mode, options) => {
+      process.env.SMTP_TLS_MODE = mode;
+
+      await send();
+
+      expect(createTransportMock).toHaveBeenCalledWith(
+        expect.objectContaining(options),
+      );
+    });
+
+    it.each([
+      ['unset', undefined],
+      ['invalid', 'true'],
+    ])('falls back to none when SMTP_TLS_MODE is %s', async (_, value) => {
+      if (value === undefined) delete process.env.SMTP_TLS_MODE;
+      else process.env.SMTP_TLS_MODE = value;
+
+      const config = await service.getEffectiveConfig();
+
+      expect(config.tlsMode).toBe('none');
+    });
+
+    it('refuses to send unencrypted in production', async () => {
+      process.env.NODE_ENV = 'production';
+      process.env.SMTP_TLS_MODE = 'none';
+
+      const result = await send();
+
+      expect(result).toBe(false);
+      expect(createTransportMock).not.toHaveBeenCalled();
+    });
+
+    it.each(['implicit', 'starttls'])(
+      'sends with %s in production',
+      async (mode) => {
+        process.env.NODE_ENV = 'production';
+        process.env.SMTP_TLS_MODE = mode;
+
+        const result = await send();
+
+        expect(result).toBe(true);
+      },
+    );
   });
 
   describe('sendTestMail', () => {

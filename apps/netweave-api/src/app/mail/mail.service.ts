@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { isSmtpTlsMode, SmtpTlsMode } from '@netweave/api-types';
 import { createTransport, Transporter } from 'nodemailer';
 import { Repository } from 'typeorm';
 import { decryptSecret } from './crypto.util';
@@ -14,12 +15,19 @@ export interface SendMailInput {
 export interface EffectiveMailConfig {
   host: string;
   port: number;
-  secure: boolean;
+  tlsMode: SmtpTlsMode;
   authUser?: string;
   authPass?: string;
   fromName: string;
   fromAddress: string;
 }
+
+export const TLS_MODE_NOT_ALLOWED_MESSAGE =
+  'Unencrypted SMTP (TLS mode "none") is not allowed in production, use "implicit" or "starttls"';
+
+/** production only sends encrypted; local instances and e2e may use a plain-text mailcatcher */
+export const isTlsModeAllowedByNodeEnv = (tlsMode: SmtpTlsMode): boolean =>
+  process.env.NODE_ENV !== 'production' || tlsMode !== 'none';
 
 @Injectable()
 export class MailService {
@@ -78,7 +86,7 @@ export class MailService {
         id: true,
         host: true,
         port: true,
-        secure: true,
+        tlsMode: true,
         authUser: true,
         authPassEncrypted: true,
         fromName: true,
@@ -90,7 +98,7 @@ export class MailService {
       return {
         host: row.host,
         port: row.port,
-        secure: row.secure,
+        tlsMode: row.tlsMode,
         authUser: row.authUser ?? undefined,
         authPass: row.authPassEncrypted
           ? decryptSecret(row.authPassEncrypted)
@@ -103,7 +111,7 @@ export class MailService {
     return {
       host: process.env.SMTP_HOST ?? 'localhost',
       port: Number(process.env.SMTP_PORT ?? 1025),
-      secure: process.env.SMTP_SECURE === 'true',
+      tlsMode: this.tlsModeFromEnv(),
       authUser: process.env.SMTP_USER || undefined,
       authPass: process.env.SMTP_PASSWORD || undefined,
       fromName: process.env.MAIL_FROM_NAME ?? 'Netweave',
@@ -111,14 +119,48 @@ export class MailService {
     };
   }
 
+  /** unset or invalid -> 'none', which still refuses to send in production */
+  private tlsModeFromEnv(): SmtpTlsMode {
+    const value = process.env.SMTP_TLS_MODE;
+    if (isSmtpTlsMode(value)) return value;
+
+    if (value) {
+      this.logger.warn(
+        `Invalid SMTP_TLS_MODE "${value}", expected implicit, starttls or none; using none`,
+      );
+    } else if (process.env.SMTP_SECURE !== undefined) {
+      this.logger.warn(
+        'SMTP_SECURE is no longer read, set SMTP_TLS_MODE (implicit, starttls or none) instead; using none',
+      );
+    }
+    return 'none';
+  }
+
   private createTransporter(config: EffectiveMailConfig): Transporter {
+    if (!isTlsModeAllowedByNodeEnv(config.tlsMode)) {
+      throw new Error(TLS_MODE_NOT_ALLOWED_MESSAGE);
+    }
+
     return createTransport({
       host: config.host,
       port: config.port,
-      secure: config.secure,
+      ...this.getTlsOptions(config.tlsMode),
       auth: config.authUser
         ? { user: config.authUser, pass: config.authPass }
         : undefined,
     });
+  }
+
+  private getTlsOptions(mode: SmtpTlsMode) {
+    switch (mode) {
+      case 'implicit':
+        return { secure: true, requireTLS: false, ignoreTLS: false };
+      case 'starttls':
+        return { secure: false, requireTLS: true, ignoreTLS: false };
+      case 'none':
+        return { secure: false, requireTLS: false, ignoreTLS: true };
+      default:
+        throw new Error('invalid smtp tls mode');
+    }
   }
 }

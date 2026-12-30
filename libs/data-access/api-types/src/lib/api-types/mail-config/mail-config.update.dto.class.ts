@@ -1,6 +1,6 @@
 import {
-  IsBoolean,
   IsEmail,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -8,6 +8,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
+import { SMTP_TLS_MODES, SmtpTlsMode } from './smtp-tls-mode.type';
 
 export class MailConfigUpdateDTO {
   @IsNotEmpty()
@@ -19,8 +20,9 @@ export class MailConfigUpdateDTO {
   @Max(65535)
   declare public port: number;
 
-  @IsBoolean()
-  declare public secure: boolean;
+  // 'none' passes here but is rejected server-side in production
+  @IsIn(SMTP_TLS_MODES)
+  declare public tlsMode: SmtpTlsMode;
 
   @IsOptional()
   @IsString()

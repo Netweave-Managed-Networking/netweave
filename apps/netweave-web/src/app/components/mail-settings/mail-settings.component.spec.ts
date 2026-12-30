@@ -8,7 +8,7 @@ import { MailSettingsComponent } from './mail-settings.component';
 const mockConfig: MailConfigDTO = {
   host: 'smtp.example.com',
   port: 587,
-  secure: true,
+  tlsMode: 'starttls',
   authUser: 'smtp-user',
   hasPassword: true,
   fromName: 'Netweave',
@@ -66,7 +66,7 @@ describe('MailSettingsComponent', () => {
       expect.objectContaining({
         host: 'smtp.example.com',
         port: 587,
-        secure: true,
+        tlsMode: 'starttls',
         authUser: 'smtp-user',
         authPass: undefined,
         fromName: 'Netweave',
@@ -102,6 +102,68 @@ describe('MailSettingsComponent', () => {
       '/api/mail-config',
       expect.objectContaining({ authUser: undefined, authPass: '' }),
     );
+  });
+
+  it('blocks saving when the port belongs to the other encrypted mode', async () => {
+    const fixture = await create({ ...mockConfig, tlsMode: 'implicit' });
+
+    const portError = fixture.nativeElement.querySelector(
+      '.mail-settings__port-error',
+    );
+    const submit = fixture.nativeElement.querySelector(
+      '.mail-settings__submit',
+    ) as HTMLButtonElement;
+    expect(portError?.textContent).toContain('Port passt nicht');
+    expect(submit.disabled).toBe(true);
+  });
+
+  async function selectTlsMode(
+    fixture: Awaited<ReturnType<typeof create>>,
+    mode: string,
+  ) {
+    const select = fixture.debugElement.query(
+      By.css('.mail-settings__tls-mode'),
+    ).nativeElement as HTMLSelectElement;
+    select.value = mode;
+    select.dispatchEvent(new Event('input'));
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  function portValue(fixture: Awaited<ReturnType<typeof create>>) {
+    return (
+      fixture.debugElement.query(By.css('#mail-settings-port'))
+        .nativeElement as HTMLInputElement
+    ).value;
+  }
+
+  it('switches a default port along with the TLS mode', async () => {
+    const fixture = await create(); // starttls on 587
+
+    await selectTlsMode(fixture, 'implicit');
+    expect(portValue(fixture)).toBe('465');
+
+    await selectTlsMode(fixture, 'none');
+    expect(portValue(fixture)).toBe('1025');
+  });
+
+  it('keeps a custom port when the TLS mode changes', async () => {
+    const fixture = await create({ ...mockConfig, port: 2525 });
+
+    await selectTlsMode(fixture, 'implicit');
+
+    expect(portValue(fixture)).toBe('2525');
+  });
+
+  it('blocks saving while a field is invalid', async () => {
+    const fixture = await create({ ...mockConfig, host: '' });
+
+    const submit = fixture.nativeElement.querySelector(
+      '.mail-settings__submit',
+    ) as HTMLButtonElement;
+    expect(submit.disabled).toBe(true);
   });
 
   it('shows error feedback when saving fails', async () => {

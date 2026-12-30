@@ -20,19 +20,42 @@
           id="mail-settings-port"
           class="input w-full"
           type="number"
+          [class.input-error]="settingsForm.port().errors().length > 0"
           [formField]="settingsForm.port"
         />
       </div>
     </div>
 
-    <label class="mail-settings__secure flex items-center gap-2 cursor-pointer">
-      <input
-        class="checkbox"
-        type="checkbox"
-        [formField]="settingsForm.secure"
-      />
-      <span>TLS verwenden</span>
-    </label>
+    <div class="flex flex-col gap-1">
+      <label class="label" for="mail-settings-tls-mode">Verschlüsselung</label>
+      <select
+        #tlsModeSelect
+        id="mail-settings-tls-mode"
+        class="mail-settings__tls-mode select w-full"
+        [formField]="settingsForm.tlsMode"
+        (change)="applyDefaultPort(tlsModeSelect.value)"
+      >
+        @for (mode of tlsModes; track mode) {
+          <!-- [selected] needed: options render after the select's value is set -->
+          <option
+            [value]="mode"
+            [selected]="mode === settingsForm.tlsMode().value()"
+          >
+            {{ tlsModeLabels[mode] }}
+          </option>
+        }
+      </select>
+      <p class="mail-settings__tls-hint text-base-content/60 text-sm">
+        Verschlüsselung und Port gibt der Mail-Anbieter vor (siehe dessen
+        SMTP-Anleitung). Bietet er beides an, SSL/TLS bevorzugen.
+      </p>
+    </div>
+
+    @for (error of settingsForm.port().errors(); track error.kind) {
+      <p class="mail-settings__port-error text-error text-sm">
+        {{ error.message }}
+      </p>
+    }
 
     <label
       class="mail-settings__no-auth flex items-center gap-2 cursor-pointer"
@@ -103,9 +126,7 @@
     <div class="flex items-center gap-2 pt-2">
       <button
         class="mail-settings__submit btn btn-accent"
-        [disabled]="
-          settingsForm().errors().length > 0 || saveState() === 'pending'
-        "
+        [disabled]="settingsForm().invalid() || saveState() === 'pending'"
         (click)="submit()"
       >
         Speichern

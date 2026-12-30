@@ -72,7 +72,7 @@ The API runs pending migrations when it starts (`synchronize: false`,
 #### Local mail testing (Mailpit)
 
 Set `SEND_MAIL_ACTIVATED=true`, `SMTP_HOST=localhost`, `SMTP_PORT=1025`
-and `SMTP_SECURE=false` in `.env`, and leave `SMTP_USER` and `SMTP_PASSWORD`
+and `SMTP_TLS_MODE=none` in `.env`, and leave `SMTP_USER` and `SMTP_PASSWORD`
 empty. Caught mail is shown at [http://localhost:8025](http://localhost:8025).
 The mail transport can also be changed at runtime on the "Mail-Einstellungen"
 admin page; that override is stored in the database and survives a restart.

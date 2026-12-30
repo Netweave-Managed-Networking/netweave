@@ -116,8 +116,8 @@ Useful for quick smoke tests or CI pipelines.
 docker run -p 3000:3000 \
   -e NODE_ENV=production \
   -e SMTP_HOST="smtp.example.com" \
-  -e SMTP_PORT="587" \
-  -e SMTP_SECURE="true" \
+  -e SMTP_PORT="465" \
+  -e SMTP_TLS_MODE="implicit" \
   -e SMTP_USER="your_smtp_user" \
   -e SMTP_PASSWORD="your_smtp_password" \
   -e SEQUENTIAL_TEST_MAIL_CRON_SCHEDULE="*/5 * * * *" \
@@ -133,3 +133,13 @@ docker run -d -p 3000:3000 \
 # View logs from the named container
 docker logs -f netweave-api
 ```
+
+`SMTP_TLS_MODE` sets how the SMTP connection is encrypted and must match `SMTP_PORT`:
+
+| `SMTP_TLS_MODE` | Usual port     | Behaviour                                                                                                                     |
+| --------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `implicit`      | 465            | TLS from the first byte                                                                                                       |
+| `starttls`      | 587            | Plain-text greeting, then a mandatory STARTTLS upgrade; a server without STARTTLS fails instead of falling back to plain text |
+| `none`          | 1025 (Mailpit) | Unencrypted, for local instances and e2e only                                                                                 |
+
+With `NODE_ENV=production`, `none` is rejected: the admin page refuses to save it and the API refuses to send. An unset or invalid value counts as `none`. `SMTP_SECURE` is no longer read. A mode on the wrong port fails with `wrong version number`, for example `implicit` on 587.
