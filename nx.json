@@ -21,17 +21,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
-    },
     "@angular/build:unit-test": {
       "cache": true,
       "inputs": ["default", "^production"]
@@ -105,6 +94,21 @@
         "targetName": "e2e"
       },
       "include": ["apps/netweave-api-e2e/**/*"]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "apps/netweave-web/**/*",
+        "libs/data-access/api-types/**/*",
+        "libs/data-access/env-access/**/*",
+        "libs/ui/design/**/*",
+        "libs/ui/icons/**/*",
+        "libs/utils/utils/**/*"
+      ]
     }
   ],
   "generators": {
