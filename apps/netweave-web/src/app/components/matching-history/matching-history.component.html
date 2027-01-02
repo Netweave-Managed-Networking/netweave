@@ -1,13 +1,9 @@
 <div class="matching-history w-full max-w-3xl m-auto">
-  <div
-    class="matching-history__title w-full flex flex-col items-center pb-4 gap-2"
-  >
+  <div class="matching-history__title w-full flex flex-col items-center pb-4 gap-2">
     <h1>Matching-Verlauf</h1>
   </div>
 
-  <div
-    class="matching-history__container rounded-box border border-base-content/5 bg-base-100 p-4"
-  >
+  <div class="matching-history__container rounded-box border border-base-content/5 bg-base-100 p-4">
     @if (loading()) {
       <div class="matching-history__loading flex justify-center p-8">
         <span class="loading loading-spinner loading-lg"></span>
@@ -19,9 +15,7 @@
           <li class="matching-history__start">
             <div class="timeline-middle">
               <div class="tooltip tooltip-accent">
-                <div class="tooltip-content font-bold">
-                  Matching jetzt berechnen
-                </div>
+                <div class="tooltip-content font-bold">Matching jetzt berechnen</div>
                 <button
                   type="button"
                   class="matching-history__start-button btn btn-circle btn-sm"
@@ -44,9 +38,7 @@
                 Neue Berechnung starten
               }
               @if (startFailed()) {
-                <div class="matching-history__start-error text-error">
-                  Berechnung konnte nicht gestartet werden.
-                </div>
+                <div class="matching-history__start-error text-error">Berechnung konnte nicht gestartet werden.</div>
               }
             </div>
             @if (runs().length > 0) {
@@ -69,35 +61,21 @@
               <div [class]="'status status-lg ' + status.colorClass"></div>
             </div>
             <div class="matching-history__entry timeline-end timeline-box">
-              <div class="font-semibold">
-                Durchlauf #{{ run.id }}: {{ status.label }}
-              </div>
-              <div
-                class="matching-history__matching-count text-xs text-base-content/70"
-              >
+              <div class="font-semibold">Durchlauf #{{ run.id }}: {{ status.label }}</div>
+              <div class="matching-history__matching-count text-xs text-base-content/70">
                 {{ run.matchingCount }} Matchings
               </div>
               @let rankingStrategy = rankingStrategyOf(run);
               @if (rankingStrategy) {
-                <div
-                  class="matching-history__ranking-strategy text-xs text-base-content/70"
-                >
+                <div class="matching-history__ranking-strategy text-xs text-base-content/70">
                   Strategie: {{ rankingStrategy }}
                 </div>
               }
               @let duration = durationOf(run);
               @if (duration) {
-                <div
-                  class="matching-history__duration text-xs text-base-content/70"
-                >
-                  Dauer: {{ duration }}
-                </div>
+                <div class="matching-history__duration text-xs text-base-content/70">Dauer: {{ duration }}</div>
               } @else {
-                <div
-                  class="matching-history__duration text-xs text-base-content/70"
-                >
-                  Läuft noch...
-                </div>
+                <div class="matching-history__duration text-xs text-base-content/70">Läuft noch...</div>
                 <button
                   type="button"
                   class="matching-history__cancel-button btn btn-xs btn-outline btn-error mt-2"
@@ -111,9 +89,7 @@
                 </button>
               }
               @if (run.finishedAt) {
-                <div class="text-xs text-base-content/70">
-                  Beendet: {{ run.finishedAt | date: 'dd.MM.yyyy HH:mm' }}
-                </div>
+                <div class="text-xs text-base-content/70">Beendet: {{ run.finishedAt | date: 'dd.MM.yyyy HH:mm' }}</div>
               }
               @if (run.failedAt) {
                 <div class="text-xs text-error">
@@ -122,9 +98,7 @@
                 </div>
               }
               @if (run.cancelledAt) {
-                <div
-                  class="matching-history__cancelled text-xs text-base-content/70"
-                >
+                <div class="matching-history__cancelled text-xs text-base-content/70">
                   Abgebrochen:
                   {{ run.cancelledAt | date: 'dd.MM.yyyy HH:mm' }}
                 </div>
@@ -138,9 +112,7 @@
       </ul>
 
       @if (runs().length === 0) {
-        <p
-          class="matching-history__empty text-sm text-base-content/70 text-center p-8"
-        >
+        <p class="matching-history__empty text-sm text-base-content/70 text-center p-8">
           Es wurde noch keine Matching-Berechnung durchgeführt.
         </p>
       } @else {
@@ -154,9 +126,7 @@
             >
               «
             </button>
-            <button type="button" class="join-item btn btn-disabled">
-              Seite {{ page() }} / {{ totalPages() }}
-            </button>
+            <button type="button" class="join-item btn btn-disabled">Seite {{ page() }} / {{ totalPages() }}</button>
             <button
               type="button"
               class="matching-history__next-page join-item btn"

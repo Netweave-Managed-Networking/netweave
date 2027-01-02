@@ -37,17 +37,14 @@
       >
         @for (mode of tlsModes; track mode) {
           <!-- [selected] needed: options render after the select's value is set -->
-          <option
-            [value]="mode"
-            [selected]="mode === settingsForm.tlsMode().value()"
-          >
+          <option [value]="mode" [selected]="mode === settingsForm.tlsMode().value()">
             {{ tlsModeLabels[mode] }}
           </option>
         }
       </select>
       <p class="mail-settings__tls-hint text-base-content/60 text-sm">
-        Verschlüsselung und Port gibt der Mail-Anbieter vor (siehe dessen
-        SMTP-Anleitung). Bietet er beides an, SSL/TLS bevorzugen.
+        Verschlüsselung und Port gibt der Mail-Anbieter vor (siehe dessen SMTP-Anleitung). Bietet er beides an, SSL/TLS
+        bevorzugen.
       </p>
     </div>
 
@@ -57,14 +54,8 @@
       </p>
     }
 
-    <label
-      class="mail-settings__no-auth flex items-center gap-2 cursor-pointer"
-    >
-      <input
-        class="checkbox"
-        type="checkbox"
-        [formField]="settingsForm.noAuth"
-      />
+    <label class="mail-settings__no-auth flex items-center gap-2 cursor-pointer">
+      <input class="checkbox" type="checkbox" [formField]="settingsForm.noAuth" />
       <span>Ohne Authentifizierung (z. B. lokaler Mailcatcher)</span>
     </label>
 
@@ -84,9 +75,7 @@
         <label class="label" for="mail-settings-auth-pass">
           Passwort
           @if (hasPassword()) {
-            <span class="text-base-content/60"
-              >(aktuell gesetzt, leer lassen zum Beibehalten)</span
-            >
+            <span class="text-base-content/60">(aktuell gesetzt, leer lassen zum Beibehalten)</span>
           }
         </label>
         <input
@@ -102,18 +91,11 @@
     <div class="flex gap-4">
       <div class="flex flex-col grow gap-1">
         <label class="label" for="mail-settings-from-name">Absendername</label>
-        <input
-          id="mail-settings-from-name"
-          class="input w-full"
-          type="text"
-          [formField]="settingsForm.fromName"
-        />
+        <input id="mail-settings-from-name" class="input w-full" type="text" [formField]="settingsForm.fromName" />
       </div>
 
       <div class="flex flex-col grow gap-1">
-        <label class="label" for="mail-settings-from-address">
-          Absender-Email
-        </label>
+        <label class="label" for="mail-settings-from-address"> Absender-Email </label>
         <input
           id="mail-settings-from-address"
           class="input w-full"
@@ -155,11 +137,7 @@
         [value]="testRecipient()"
         (input)="testRecipient.set(testRecipientInput.value)"
       />
-      <button
-        class="join-item btn"
-        [disabled]="testState() === 'pending'"
-        (click)="sendTestMail()"
-      >
+      <button class="join-item btn" [disabled]="testState() === 'pending'" (click)="sendTestMail()">
         Testmail senden
       </button>
     </div>
@@ -168,9 +146,7 @@
       <span class="text-success text-sm">Testmail wurde versendet.</span>
     }
     @if (testState() === 'error') {
-      <span class="text-error text-sm"
-        >Testmail konnte nicht versendet werden.</span
-      >
+      <span class="text-error text-sm">Testmail konnte nicht versendet werden.</span>
     }
   </fieldset>
 </div>

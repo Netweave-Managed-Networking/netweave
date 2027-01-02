@@ -32,10 +32,7 @@
           <span>
             {{ error.message }}
             @if (error.kind === 'emailNotVerified') {
-              <a
-                class="login__resend link"
-                routerLink="/register/confirm"
-                [queryParams]="{ email: loginModel().email }"
+              <a class="login__resend link" routerLink="/register/confirm" [queryParams]="{ email: loginModel().email }"
                 >Bestätigungsmail erneut senden</a
               >
             }

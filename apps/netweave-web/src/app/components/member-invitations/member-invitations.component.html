@@ -1,7 +1,5 @@
 <div class="member-invitations w-full max-w-6xl m-auto">
-  <div
-    class="member-invitations__title w-full flex flex-col items-center pb-4 gap-2"
-  >
+  <div class="member-invitations__title w-full flex flex-col items-center pb-4 gap-2">
     <h1>Einladungen</h1>
   </div>
 
@@ -23,9 +21,7 @@
     </div>
   </div>
 
-  <div
-    class="member-invitations__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100"
-  >
+  <div class="member-invitations__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
     @let items = sortedInvitations();
 
     @if (items) {
@@ -33,10 +29,7 @@
         <thead>
           <tr>
             @for (column of columns; track column.key) {
-              <th
-                [class]="column.thClass"
-                [attr.aria-sort]="ariaSort(column.key)"
-              >
+              <th [class]="column.thClass" [attr.aria-sort]="ariaSort(column.key)">
                 <button
                   type="button"
                   class="member-invitations__sort-button flex items-center gap-1 cursor-pointer"
@@ -44,9 +37,7 @@
                 >
                   {{ column.label }}
                   @if (sort().column === column.key) {
-                    <span aria-hidden="true">{{
-                      sort().direction === 'asc' ? '▲' : '▼'
-                    }}</span>
+                    <span aria-hidden="true">{{ sort().direction === 'asc' ? '▲' : '▼' }}</span>
                   }
                 </button>
               </th>
@@ -62,16 +53,10 @@
                 {{ invitation.email }}
               </td>
               <td class="member-invitations__status-td">
-                <div
-                  class="member-invitations__status-badge flex items-center gap-2"
-                >
+                <div class="member-invitations__status-badge flex items-center gap-2">
                   <div class="inline-grid *:[grid-area:1/1]">
                     @if (config.ping) {
-                      <div
-                        [class]="
-                          'status ' + config.colorClass + ' animate-ping'
-                        "
-                      ></div>
+                      <div [class]="'status ' + config.colorClass + ' animate-ping'"></div>
                     }
                     <div [class]="'status ' + config.colorClass"></div>
                   </div>

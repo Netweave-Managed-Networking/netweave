@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { USER_ROLES, UserRole } from '@netweave/api-types';
+import { GetOwnerEmail } from '@netweave/env-access';
 import { isEmailOrDomain } from '@netweave/utils';
 import { Raw, Repository } from 'typeorm';
-import { parseOwnerEmail } from './ownership.service';
 import { UserEmailWhitelist } from '../user-email-whitelists/user-email-whitelist.entity';
 
 export type RegistrationWhitelistEntry = Readonly<{
@@ -56,7 +56,7 @@ export class RegistrationWhitelistService {
 
   private readonly configEntries: RegistrationWhitelistEntry[] = [
     ...parseRegistrationWhitelist(process.env.REGISTRATION_WHITELIST),
-    ...ownerEntry(parseOwnerEmail(process.env.OWNER_EMAIL)),
+    ...ownerEntry(GetOwnerEmail.parsed()),
   ];
 
   public constructor(

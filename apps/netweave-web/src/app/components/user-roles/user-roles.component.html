@@ -3,9 +3,7 @@
     <h2 class="text-lg font-bold">Netzwerkberater</h2>
   </div>
 
-  <div
-    class="user-roles__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100"
-  >
+  <div class="user-roles__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
     @let userList = users();
 
     @if (userList) {
@@ -58,10 +56,7 @@
                   (change)="selectRole(user, roleSelect.value)"
                 >
                   @for (role of roles; track role) {
-                    <option
-                      [value]="role"
-                      [selected]="role === selectedRole(user)"
-                    >
+                    <option [value]="role" [selected]="role === selectedRole(user)">
                       {{ roleLabels[role] }}
                     </option>
                   }
@@ -84,9 +79,7 @@
                   [toRemove]="user"
                   [disabled]="isMe || user.isOwner"
                   [disabledReason]="
-                    isMe
-                      ? 'Eigener Account kann nicht entfernt werden'
-                      : 'Owner kann nicht entfernt werden'
+                    isMe ? 'Eigener Account kann nicht entfernt werden' : 'Owner kann nicht entfernt werden'
                   "
                   (removed)="removeUser($event)"
                 />

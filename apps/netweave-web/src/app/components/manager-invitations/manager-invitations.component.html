@@ -1,13 +1,9 @@
 <div class="manager-invitations w-full max-w-6xl">
-  <div
-    class="manager-invitations__title w-full flex flex-col items-center pb-4 gap-2"
-  >
+  <div class="manager-invitations__title w-full flex flex-col items-center pb-4 gap-2">
     <h2 class="text-lg font-bold">Zugelassene Emails und Domänen</h2>
   </div>
 
-  <div
-    class="manager-invitations__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100"
-  >
+  <div class="manager-invitations__container overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
     @let invitations = userEmailWhitelists();
 
     @if (invitations) {
@@ -20,9 +16,7 @@
             <th class="manager-invitations__role-th">Rolle</th>
             <th class="manager-invitations__created-by-th">Erstellt von</th>
             <th class="manager-invitations__create-button-th w-1">
-              <app-manager-invitation-create
-                (entity)="addToUserEmailWhitelistsResponse($event)"
-              />
+              <app-manager-invitation-create (entity)="addToUserEmailWhitelistsResponse($event)" />
             </th>
           </tr>
         </thead>
@@ -51,11 +45,7 @@
                       >
                     }
                   </div>
-                  <div
-                    [class]="
-                      `badge badge-secondary ${isDomain ? '' : 'badge-outline'}`
-                    "
-                  >
+                  <div [class]="`badge badge-secondary ${isDomain ? '' : 'badge-outline'}`">
                     @if (isDomain) {
                       <span>Domäne</span>
                     } @else {
