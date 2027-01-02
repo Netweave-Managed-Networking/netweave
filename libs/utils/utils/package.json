@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "peerDependencies": {
     "class-validator": "^0.15.1",
-    "@angular/compiler": "^21.0.0"
+    "@angular/compiler": "^22.0.0"
   },
   "sideEffects": false
 }
