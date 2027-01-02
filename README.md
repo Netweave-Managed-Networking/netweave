@@ -127,13 +127,20 @@ change affects.
 
 ### Branches
 
-- `develop` is the default branch. Branch off `develop` and open your pull request into `develop`.
-- `main` is the release branch. It only receives releases (pull requests from `develop`) and hotfixes.
-- Hotfix branches always need to branch off `main` and are then merged into both `main` and `develop`:
-  1. Open two pull requests from the hotfix branch, one into `main` and one into `develop`.
-  2. Merge the one into `main` first. Use merge commits, not squash, so both branches contain the same commits.
-  3. If the fix conflicts with `develop`, resolve that only after the merge into `main`. Otherwise unreleased work ends up in `main`.
-  4. If GitHub deletes the branch after the first merge and closes the second pull request, restore the branch and reopen it.
+- `develop` is the default branch, `main` is the release branch. `main` only receives releases and hotfixes.
+- Merge every pull request with "Create a merge commit". Squash and rebase merges create new commit hashes, so `main` and `develop` would diverge.
+- Never force-push `develop` or `main`.
+
+**Features:** branch off `develop`, run `git rebase origin/develop`, then open a pull request into `develop`.
+
+**Releases:** open a pull request from `develop` into `main`.
+
+**Hotfixes** always need to branch off `main` and are then merged into both `main` and `develop`:
+
+1. Branch off `main`. Rebasing on `origin/main` is fine until the first merge, but not afterwards.
+2. Open a pull request into `main` and merge it. GitHub then deletes the remote branch; keep your local one.
+3. If the fix conflicts with `develop`, run `git merge origin/develop` on the hotfix branch and resolve the conflicts. Never do this before step 2, otherwise unreleased work ends up in `main`.
+4. Push the hotfix branch again, open a pull request into `develop` and merge it.
 
 <br />
 

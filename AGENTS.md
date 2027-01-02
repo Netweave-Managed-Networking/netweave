@@ -6,9 +6,11 @@ Web tests: treat a run that logs `Uncaught Exception` or `Unhandled Errors` as r
 
 ## Branches
 
-`develop` is the default branch: branch off it and open PRs into it. `main` is the release branch and only receives release PRs from `develop` and hotfixes.
+`develop` is the default branch: branch off it, rebase on `origin/develop`, and open PRs into it. `main` is the release branch and only receives release PRs from `develop` and hotfixes.
 
-Hotfixes: always branch off `main`, never `develop`, and open two PRs from the same branch, one into `main` and one into `develop`. Use merge commits, `main` first. Never merge `develop` into the hotfix branch before it is in `main`; that would release unreleased work.
+Merge every PR with a merge commit, never squash or rebase, so `main` and `develop` keep the same commit hashes. Never force-push either branch.
+
+Hotfixes: always branch off `main`, never `develop`. PR into `main` first. Once that is merged, push the same branch again and PR it into `develop`. Resolve conflicts by merging `origin/develop` into the hotfix branch, but only after the `main` merge; earlier would release unreleased work. Don't rebase the branch after the `main` merge.
 
 ## Agent skills
 
