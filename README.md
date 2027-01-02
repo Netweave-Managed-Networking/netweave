@@ -125,6 +125,18 @@ change affects.
 
 <br />
 
+### Branches
+
+- `develop` is the default branch. Branch off `develop` and open your pull request into `develop`.
+- `main` is the release branch. It only receives releases (pull requests from `develop`) and hotfixes.
+- Hotfix branches always need to branch off `main` and are then merged into both `main` and `develop`:
+  1. Open two pull requests from the hotfix branch, one into `main` and one into `develop`.
+  2. Merge the one into `main` first. Use merge commits, not squash, so both branches contain the same commits.
+  3. If the fix conflicts with `develop`, resolve that only after the merge into `main`. Otherwise unreleased work ends up in `main`.
+  4. If GitHub deletes the branch after the first merge and closes the second pull request, restore the branch and reopen it.
+
+<br />
+
 ### Add Projects
 
 Use Nx generators to create new libraries, components, services, ...:
