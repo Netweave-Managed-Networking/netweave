@@ -1,4 +1,10 @@
-import { Component, computed, input, model, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  model,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { LIKERT_ANSWERS, LIKERT_MAX, LikertAnswer } from '@netweave/api-types';
 

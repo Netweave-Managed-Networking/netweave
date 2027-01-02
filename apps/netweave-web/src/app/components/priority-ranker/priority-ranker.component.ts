@@ -9,7 +9,7 @@ import {
   signal,
   viewChild,
   viewChildren,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import {

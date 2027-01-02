@@ -10,7 +10,7 @@ import {
   inject,
   resource,
   signal,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { form, required, validate } from '@angular/forms/signals';
 import { ActivatedRoute } from '@angular/router';

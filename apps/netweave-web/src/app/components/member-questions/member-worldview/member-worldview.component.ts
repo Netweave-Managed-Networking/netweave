@@ -1,4 +1,9 @@
-import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import {
   VIEW_OF_ENVIRONMENT_ITEM_IDS,

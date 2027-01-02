@@ -6,7 +6,7 @@ import {
   inject,
   resource,
   signal,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MemberListItemDTO, PaginatedDTO } from '@netweave/api-types';
 import { IconSearch } from '@netweave/icons';

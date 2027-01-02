@@ -6,7 +6,7 @@ import {
   resource,
   ResourceRef,
   signal,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import {

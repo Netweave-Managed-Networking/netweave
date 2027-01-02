@@ -1,5 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, linkedSignal, output, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  inject,
+  linkedSignal,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
 import {
   DEFAULT_USER_ROLE,
