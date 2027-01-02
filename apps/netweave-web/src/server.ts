@@ -13,7 +13,7 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 
 const app = express();
 
-// angular only renders requests for allowed hosts and answers others with 400; without WEB_APP_URL it reads NG_ALLOWED_HOSTS
+// angular only renders requests for allowed hosts and answers others with 400
 const webAppUrl = process.env['WEB_APP_URL'];
 
 const angularApp = new AngularNodeAppEngine({

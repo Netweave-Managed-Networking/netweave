@@ -11,7 +11,7 @@ Run Netweave locally from source ([2A.](#2a-recommended-run-from-source)). It us
 
 ### 1. Shared setup
 
-1. Install Node.js (24.9 or newer) and npm, then install the project
+1. Install Node.js (24.15 or newer 24.x) and npm, then install the project
    dependencies from the repository root (this also installs the pre-commit
    hook, see [Check the repo](#check-the-repo)):
 
