@@ -6,6 +6,7 @@ import {
   resource,
   ResourceRef,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { form, FormField, required, validate } from '@angular/forms/signals';
 import {
@@ -58,6 +59,7 @@ const OTHER_ENCRYPTED_MODE_PORT: Partial<Record<SmtpTlsMode, number>> = {
   selector: 'app-mail-settings',
   imports: [FormField],
   templateUrl: './mail-settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mail-settings.component.scss'],
 })
 export class MailSettingsComponent {

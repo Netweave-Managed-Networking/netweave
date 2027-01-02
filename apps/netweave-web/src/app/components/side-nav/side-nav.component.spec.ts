@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -8,6 +8,7 @@ import { SideNavComponent } from './side-nav.component';
 
 describe('SideNavComponent (DOM behavior)', () => {
   @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SideNavComponent],
     template: `
       <app-side-nav [sideNavId]="sideNavId()">

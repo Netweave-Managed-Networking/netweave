@@ -15,7 +15,10 @@ import { UserEmailWhitelist } from '../user-email-whitelists/user-email-whitelis
 import { User } from '../users/user.entity';
 import { Migrations } from './db.migrations';
 
-dotenv.config({ path: '.env', override: process.env.NODE_ENV === 'e2e.api' }); // necessary to load env vars here for typeorm CLI: `npm run typeorm migration:generate -- -d ./apps/netweave-api/src/app/db/db.data-source.ts init`
+// necessary to load env vars here for typeorm CLI: `npm run typeorm migration:generate -- -d ./apps/netweave-api/src/app/db/db.data-source.ts init`
+// e2e must not fall back to .env, it would connect to the local development database
+const isE2e = process.env.NODE_ENV === 'e2e.api';
+dotenv.config({ path: isE2e ? '.env.e2e.api' : '.env', override: isE2e });
 
 export default new DataSource({
   // main

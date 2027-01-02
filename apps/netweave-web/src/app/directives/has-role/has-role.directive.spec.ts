@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserDTO } from '@netweave/api-types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -21,6 +21,7 @@ const mockViewer: UserDTO = {
 } as UserDTO;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div *appHasRole="requiredRole" class="protected">
     Protected content
   </div>`,

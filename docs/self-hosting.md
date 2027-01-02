@@ -51,7 +51,7 @@ Caddy requests and renews a Let's Encrypt certificate for every domain in a site
    - `DB_HOST=db` and `DB_PORT=5432`
    - `DB_USER`, `DB_DB` and `DB_PASSWORD` (e.g. from `openssl rand -hex 24`). Postgres only applies them on the first start of an empty volume.
    - `JWT_SECRET`: new for each instance, e.g. from `openssl rand -base64 48`
-   - `WEB_APP_URL`: the public URL, e.g. `https://netweave.example.com`
+   - `WEB_APP_URL`: the public URL, e.g. `https://netweave.example.com`. The web app only answers requests for this host.
    - `OWNER_EMAIL`: the owner, who can then register as admin
    - `SEND_MAIL_ACTIVATED` and the SMTP settings; production only sends encrypted mail (see [ADR-0003](./adr/0003-smtp-encryption-as-tls-mode.md))
    - `LLM_PROVIDER`: empty means no LLM costs

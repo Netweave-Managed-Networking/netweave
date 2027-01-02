@@ -12,7 +12,15 @@ const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+
+// angular only renders requests for allowed hosts and answers others with 400
+const webAppUrl = process.env['WEB_APP_URL'];
+
+const angularApp = new AngularNodeAppEngine({
+  allowedHosts: webAppUrl ? [new URL(webAppUrl).hostname] : undefined,
+  // set by the caddy proxy in front of the web app, which does not pass on values sent by clients
+  trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto'],
+});
 
 /**
  * Example Express Rest API endpoints can be defined here.

@@ -24,6 +24,7 @@ module.exports = async function () {
     } catch (innerError) {
       throw new Error(
         `Docker daemon does not appear to be available. Start Docker Desktop or the daemon, then retry. Original error: ${innerError}`,
+        { cause: innerError },
       );
     }
   }
@@ -39,6 +40,7 @@ module.exports = async function () {
   } catch (error) {
     throw new Error(
       `Failed to launch e2e database container. Make sure Docker is installed and the daemon is running. Original error: ${error}`,
+      { cause: error },
     );
   }
 

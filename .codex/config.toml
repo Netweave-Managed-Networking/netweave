@@ -1,4 +1,7 @@
-[mcp_servers."nx-mcp"]
+[mcp_servers.nx-mcp]
 type = "stdio"
 command = "npx"
-args = ["nx", "mcp"]
+args = [ "nx", "mcp" ]
+
+[plugins."nx@nx-plugins"]
+enabled = true
