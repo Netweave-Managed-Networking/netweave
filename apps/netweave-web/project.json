@@ -67,6 +67,9 @@
         "development": {
           "buildTarget": "netweave-web:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "lint": {
@@ -89,16 +92,16 @@
     "serve-static": {
       "continuous": true,
       "executor": "@nx/web:file-server",
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
       "options": {
         "buildTarget": "netweave-web:build",
         "port": 4200,
         "staticFilePath": "dist/apps/netweave-web/browser",
         "spa": true
-      },
-      "readyWhen": {
-        "signal": true
-      },
-      "dependsOn": ["build"]
+      }
     },
     "typecheck": {
       "executor": "nx:run-commands",
