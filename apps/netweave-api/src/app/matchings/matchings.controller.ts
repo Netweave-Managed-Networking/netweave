@@ -21,6 +21,7 @@ import {
 import { AuthGuard } from '../auth/auth.guard';
 import { MatchingsService } from './matchings.service';
 
+// eslint-disable-next-line no-useless-assignment -- false positive for values used in a parameter decorator, see https://github.com/eslint/eslint/issues/21433
 const DEFAULT_HISTORY_PAGE_SIZE = 20;
 
 @Controller('matchings')
