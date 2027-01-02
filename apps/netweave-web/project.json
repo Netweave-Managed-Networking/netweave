@@ -94,7 +94,11 @@
         "port": 4200,
         "staticFilePath": "dist/apps/netweave-web/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     },
     "typecheck": {
       "executor": "nx:run-commands",
