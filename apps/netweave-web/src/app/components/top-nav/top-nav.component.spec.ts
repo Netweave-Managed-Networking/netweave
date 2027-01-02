@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IconSidebar } from '@netweave/icons';
 import { TopNavComponent } from './top-nav.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-user-menu',
   template: '<div class="mock-user-menu"></div>',
 })
