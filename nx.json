@@ -98,6 +98,13 @@
           "name": "docker:run"
         }
       }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "e2e"
+      },
+      "include": ["apps/netweave-api-e2e/**/*"]
     }
   ],
   "generators": {
