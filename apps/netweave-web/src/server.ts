@@ -12,8 +12,13 @@ const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
 
 const app = express();
+
+// angular only renders requests for allowed hosts and answers others with 400; without WEB_APP_URL it reads NG_ALLOWED_HOSTS
+const webAppUrl = process.env['WEB_APP_URL'];
+
 const angularApp = new AngularNodeAppEngine({
-  // TODO: This is a security-sensitive option. Remove if not needed. For more information, see https://angular.dev/best-practices/security#configuring-trusted-proxy-headers
+  allowedHosts: webAppUrl ? [new URL(webAppUrl).hostname] : undefined,
+  // set by the caddy proxy in front of the web app, which does not pass on values sent by clients
   trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto'],
 });
 
